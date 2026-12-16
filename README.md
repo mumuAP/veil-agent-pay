@@ -14,6 +14,8 @@ The [smoke run](deployed/smoketest-report.json) contains 25 successful transacti
 
 Gas used by `payTask` was 1,253,478 for research, 1,191,871 for summary, 1,191,859 for translation and 1,106,428 for the over-cap request. These figures include storage and ACL updates. This demonstration publishes its test inputs and decrypted results deliberately.
 
+[Two consecutive demo runs](deployed/demo-runs.json) then settled tasks 5–8 and 9–12. Each added 250 to the same workspace. The final worker totals were 360, 240 and 150. Both runs rejected all three unauthorized reads and settled the fourth task at zero.
+
 ## Confidential settlement
 
 Amounts and cumulative limits use encrypted unsigned 64-bit values in millionths of a token. Unset limits count as zero. Encrypted comparisons check both caps and reject wraparound. Branching on a secret comparison would leak the outcome. `FHE.select` substitutes encrypted zero when either check fails. The ledger credits the amount returned by ERC-7984, which can also be zero for insufficient balance. Paid means processed, including zero. Missing operator authorization reverts.
