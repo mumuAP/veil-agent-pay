@@ -1,0 +1,1 @@
+import{Kt as e,qt as t}from"./index-CyVI8XD-.js";var n=e(((e,t)=>{t.exports={}})),r=function(){let e=import.meta.url;return typeof e==`string`&&e.length>0?e:typeof process<`u`&&typeof process.versions?.node==`string`&&typeof __filename==`string`&&typeof t==`function`?n().pathToFileURL(__filename).href:e}();export{r as wasmBaseUrl};
