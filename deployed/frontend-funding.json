@@ -1,0 +1,32 @@
+{
+  "demo-owner": {
+    "to": "0x12FE2a947d947ecc0191A9d8D6941D73f77F51d0",
+    "amount": "0.00038",
+    "hash": "0x1dbbe6a50cce31c99eeebf4c86a68196cb2b95623e3945d252a017f87f94b9c5",
+    "gas": "21000"
+  },
+  "boss": {
+    "to": "0xFbb759293f32e93905Cb3CE496Dc5bC8784819AD",
+    "amount": "0.002",
+    "hash": "0x366618fd02a5bf151bee00bbcccb1ea0edd0c039f05f0989b39804d3b95157b8",
+    "gas": "21000"
+  },
+  "worker-research": {
+    "to": "0x495F005069c2B9eFd9d777247A372d1799A9DA74",
+    "amount": "0.00004",
+    "hash": "0x6269bb04f48b8746277443b7ce673cd2592959e716e106e511f53c9680bdb189",
+    "gas": "21000"
+  },
+  "worker-summary": {
+    "to": "0x093F1c377252322ddDD4A6075313F34feEc70D5D",
+    "amount": "0.00004",
+    "hash": "0x612d327e57d61b84d96e88ce303133e3cd54a030225a8c7329f62e14521d878a",
+    "gas": "21000"
+  },
+  "worker-translation": {
+    "to": "0xb6438d6b0033C99e5C8065231174f0221271398b",
+    "amount": "0.00004",
+    "hash": "0x3a5fa78ea5e475c7988424e73d6e92bbaca3b8db88cab4d6e355fbd5531f2174",
+    "gas": "21000"
+  }
+}

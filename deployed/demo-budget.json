@@ -1,0 +1,547 @@
+[
+  {
+    "time": "2026-12-16T12:46:21.429Z",
+    "chainId": 97,
+    "block": "148813230",
+    "gasGwei": "0.1",
+    "taskCount": "12",
+    "originalPayments": "12",
+    "demoPayments": "0",
+    "demoBoss": "0x0000000000000000000000000000000000000000",
+    "wallets": {
+      "deployer": {
+        "address": "0x7283827653b904fCee2B085a4bfcE1575D5780dd",
+        "balance": "0.0031891458",
+        "target": "0.0070512395",
+        "topUp": "0.0038620937"
+      },
+      "boss": {
+        "address": "0xEB48dae729B548D3BA806a784d45526C28A0f1C8",
+        "balance": "0.0033529605",
+        "target": "0.0082",
+        "topUp": "0.0048470395"
+      },
+      "worker-research": {
+        "address": "0xF426f964a2C3A11CdBBe7DbE3BEB859E3dF7A3ef",
+        "balance": "0.000190802",
+        "target": "0.0001",
+        "topUp": "0"
+      },
+      "worker-summary": {
+        "address": "0x152EA73CB66a5c14b9eE7D081534e6e8D7Ee5608",
+        "balance": "0.000190802",
+        "target": "0.0001",
+        "topUp": "0"
+      },
+      "worker-translation": {
+        "address": "0xd01bff396f6A97e7509dbBf43a39BEf04a1fF76e",
+        "balance": "0.000181604",
+        "target": "0.0001",
+        "topUp": "0"
+      },
+      "auditor": {
+        "address": "0x600254734cbbbF24e1Db861A57f2FD02cfFEA250",
+        "balance": "0",
+        "target": "0",
+        "topUp": "0"
+      },
+      "demo-owner": {
+        "address": "0x42B60253569670a8522E421767F5116B4bdb63B1",
+        "balance": "0.0005",
+        "target": "0.0022",
+        "topUp": "0.0017"
+      }
+    },
+    "needed": "0.0070512395",
+    "missing": "0.0038620937",
+    "sufficient": false,
+    "profile": "original-address-check"
+  },
+  {
+    "profile": "public-v1",
+    "rpc": "https://bsc-testnet-rpc.publicnode.com",
+    "time": "2026-12-16T12:53:23.706Z",
+    "chainId": 97,
+    "block": "148814170",
+    "gasGwei": "0.1",
+    "taskCount": "12",
+    "originalPayments": "12",
+    "demoPayments": "0",
+    "demoBoss": "0x0000000000000000000000000000000000000000",
+    "wallets": {
+      "deployer": {
+        "address": "0x7283827653b904fCee2B085a4bfcE1575D5780dd",
+        "balance": "0.0031891458",
+        "target": "0.0112105",
+        "topUp": "0.0080213542"
+      },
+      "boss": {
+        "address": "0xFbb759293f32e93905Cb3CE496Dc5bC8784819AD",
+        "balance": "0",
+        "target": "0.0082",
+        "topUp": "0.0082"
+      },
+      "worker-research": {
+        "address": "0x495F005069c2B9eFd9d777247A372d1799A9DA74",
+        "balance": "0",
+        "target": "0.0001",
+        "topUp": "0.0001"
+      },
+      "worker-summary": {
+        "address": "0x093F1c377252322ddDD4A6075313F34feEc70D5D",
+        "balance": "0",
+        "target": "0.0001",
+        "topUp": "0.0001"
+      },
+      "worker-translation": {
+        "address": "0xb6438d6b0033C99e5C8065231174f0221271398b",
+        "balance": "0",
+        "target": "0.0001",
+        "topUp": "0.0001"
+      },
+      "auditor": {
+        "address": "0xD523E9F0A7Bad1830bf539600Ba4b8c7b7ECA134",
+        "balance": "0",
+        "target": "0",
+        "topUp": "0"
+      },
+      "demo-owner": {
+        "address": "0x12FE2a947d947ecc0191A9d8D6941D73f77F51d0",
+        "balance": "0",
+        "target": "0.0022",
+        "topUp": "0.0022"
+      }
+    },
+    "needed": "0.0112105",
+    "missing": "0.0080213542",
+    "sufficient": false
+  },
+  {
+    "profile": "public-v1",
+    "plan": "three-runs",
+    "rpc": "https://bsc-testnet-rpc.publicnode.com",
+    "time": "2026-12-16T13:01:52.946Z",
+    "chainId": 97,
+    "block": "148815300",
+    "gasGwei": "0.1",
+    "taskCount": "12",
+    "originalPayments": "12",
+    "demoPayments": "0",
+    "demoBoss": "0x0000000000000000000000000000000000000000",
+    "wallets": {
+      "deployer": {
+        "address": "0x7283827653b904fCee2B085a4bfcE1575D5780dd",
+        "balance": "0.0031891458",
+        "target": "0.0030105",
+        "topUp": "0"
+      },
+      "boss": {
+        "address": "0xFbb759293f32e93905Cb3CE496Dc5bC8784819AD",
+        "balance": "0",
+        "target": "0.002",
+        "topUp": "0.002"
+      },
+      "worker-research": {
+        "address": "0x495F005069c2B9eFd9d777247A372d1799A9DA74",
+        "balance": "0",
+        "target": "0.00004",
+        "topUp": "0.00004"
+      },
+      "worker-summary": {
+        "address": "0x093F1c377252322ddDD4A6075313F34feEc70D5D",
+        "balance": "0",
+        "target": "0.00004",
+        "topUp": "0.00004"
+      },
+      "worker-translation": {
+        "address": "0xb6438d6b0033C99e5C8065231174f0221271398b",
+        "balance": "0",
+        "target": "0.00004",
+        "topUp": "0.00004"
+      },
+      "auditor": {
+        "address": "0xD523E9F0A7Bad1830bf539600Ba4b8c7b7ECA134",
+        "balance": "0",
+        "target": "0",
+        "topUp": "0"
+      },
+      "demo-owner": {
+        "address": "0x12FE2a947d947ecc0191A9d8D6941D73f77F51d0",
+        "balance": "0",
+        "target": "0.00038",
+        "topUp": "0.00038"
+      }
+    },
+    "needed": "0.0030105",
+    "missing": "0",
+    "sufficient": true
+  },
+  {
+    "profile": "public-v1",
+    "plan": "three-runs",
+    "rpc": "https://bsc-testnet-rpc.publicnode.com",
+    "time": "2026-12-16T13:02:43.845Z",
+    "chainId": 97,
+    "block": "148815412",
+    "gasGwei": "0.1",
+    "taskCount": "12",
+    "originalPayments": "12",
+    "demoPayments": "0",
+    "demoBoss": "0x0000000000000000000000000000000000000000",
+    "wallets": {
+      "deployer": {
+        "address": "0x7283827653b904fCee2B085a4bfcE1575D5780dd",
+        "balance": "0.0006786458",
+        "target": "0.0005",
+        "topUp": "0"
+      },
+      "boss": {
+        "address": "0xFbb759293f32e93905Cb3CE496Dc5bC8784819AD",
+        "balance": "0.002",
+        "target": "0.002",
+        "topUp": "0"
+      },
+      "worker-research": {
+        "address": "0x495F005069c2B9eFd9d777247A372d1799A9DA74",
+        "balance": "0.00004",
+        "target": "0.00004",
+        "topUp": "0"
+      },
+      "worker-summary": {
+        "address": "0x093F1c377252322ddDD4A6075313F34feEc70D5D",
+        "balance": "0.00004",
+        "target": "0.00004",
+        "topUp": "0"
+      },
+      "worker-translation": {
+        "address": "0xb6438d6b0033C99e5C8065231174f0221271398b",
+        "balance": "0.00004",
+        "target": "0.00004",
+        "topUp": "0"
+      },
+      "auditor": {
+        "address": "0xD523E9F0A7Bad1830bf539600Ba4b8c7b7ECA134",
+        "balance": "0",
+        "target": "0",
+        "topUp": "0"
+      },
+      "demo-owner": {
+        "address": "0x12FE2a947d947ecc0191A9d8D6941D73f77F51d0",
+        "balance": "0.00038",
+        "target": "0.00038",
+        "topUp": "0"
+      }
+    },
+    "needed": "0.0005",
+    "missing": "0",
+    "sufficient": true
+  },
+  {
+    "profile": "public-v1",
+    "plan": "three-runs",
+    "rpc": "https://bsc-testnet-rpc.publicnode.com",
+    "time": "2026-12-16T13:18:44.126Z",
+    "chainId": 97,
+    "block": "148817542",
+    "gasGwei": "0.1",
+    "taskCount": "12",
+    "originalPayments": "12",
+    "demoPayments": "0",
+    "demoBoss": "0x0000000000000000000000000000000000000000",
+    "wallets": {
+      "deployer": {
+        "address": "0x7283827653b904fCee2B085a4bfcE1575D5780dd",
+        "balance": "0.0006786458",
+        "target": "0.0005",
+        "topUp": "0"
+      },
+      "boss": {
+        "address": "0xFbb759293f32e93905Cb3CE496Dc5bC8784819AD",
+        "balance": "0.002",
+        "target": "0.002",
+        "topUp": "0"
+      },
+      "worker-research": {
+        "address": "0x495F005069c2B9eFd9d777247A372d1799A9DA74",
+        "balance": "0.00004",
+        "target": "0.00004",
+        "topUp": "0"
+      },
+      "worker-summary": {
+        "address": "0x093F1c377252322ddDD4A6075313F34feEc70D5D",
+        "balance": "0.00004",
+        "target": "0.00004",
+        "topUp": "0"
+      },
+      "worker-translation": {
+        "address": "0xb6438d6b0033C99e5C8065231174f0221271398b",
+        "balance": "0.00004",
+        "target": "0.00004",
+        "topUp": "0"
+      },
+      "auditor": {
+        "address": "0xD523E9F0A7Bad1830bf539600Ba4b8c7b7ECA134",
+        "balance": "0",
+        "target": "0",
+        "topUp": "0"
+      },
+      "demo-owner": {
+        "address": "0x12FE2a947d947ecc0191A9d8D6941D73f77F51d0",
+        "balance": "0.00038",
+        "target": "0.00038",
+        "topUp": "0"
+      }
+    },
+    "needed": "0.0005",
+    "missing": "0",
+    "sufficient": true
+  },
+  {
+    "profile": "public-v1",
+    "plan": "three-runs",
+    "completed": 1,
+    "remaining": 2,
+    "rpc": "https://bsc-testnet-rpc.publicnode.com",
+    "time": "2026-12-16T13:28:02.837Z",
+    "chainId": 97,
+    "block": "148818782",
+    "gasGwei": "0.1",
+    "taskCount": "16",
+    "originalPayments": "12",
+    "demoPayments": "4",
+    "demoBoss": "0xFbb759293f32e93905Cb3CE496Dc5bC8784819AD",
+    "wallets": {
+      "deployer": {
+        "address": "0x7283827653b904fCee2B085a4bfcE1575D5780dd",
+        "balance": "0.0006786458",
+        "target": "0.0005",
+        "topUp": "0"
+      },
+      "boss": {
+        "address": "0xFbb759293f32e93905Cb3CE496Dc5bC8784819AD",
+        "balance": "0.0014115207",
+        "target": "0.00112",
+        "topUp": "0"
+      },
+      "worker-research": {
+        "address": "0x495F005069c2B9eFd9d777247A372d1799A9DA74",
+        "balance": "0.000036934",
+        "target": "0.00001",
+        "topUp": "0"
+      },
+      "worker-summary": {
+        "address": "0x093F1c377252322ddDD4A6075313F34feEc70D5D",
+        "balance": "0.000036934",
+        "target": "0.00001",
+        "topUp": "0"
+      },
+      "worker-translation": {
+        "address": "0xb6438d6b0033C99e5C8065231174f0221271398b",
+        "balance": "0.000033868",
+        "target": "0.00002",
+        "topUp": "0"
+      },
+      "auditor": {
+        "address": "0xD523E9F0A7Bad1830bf539600Ba4b8c7b7ECA134",
+        "balance": "0",
+        "target": "0",
+        "topUp": "0"
+      },
+      "demo-owner": {
+        "address": "0x12FE2a947d947ecc0191A9d8D6941D73f77F51d0",
+        "balance": "0.0001847891",
+        "target": "0",
+        "topUp": "0"
+      }
+    },
+    "needed": "0.0005",
+    "missing": "0",
+    "sufficient": true
+  },
+  {
+    "profile": "public-v1",
+    "plan": "three-runs",
+    "completed": 2,
+    "remaining": 1,
+    "rpc": "https://bsc-testnet-rpc.publicnode.com",
+    "time": "2026-12-16T13:42:56.404Z",
+    "chainId": 97,
+    "block": "148820763",
+    "gasGwei": "0.1",
+    "taskCount": "20",
+    "originalPayments": "12",
+    "demoPayments": "8",
+    "demoBoss": "0xFbb759293f32e93905Cb3CE496Dc5bC8784819AD",
+    "wallets": {
+      "deployer": {
+        "address": "0x7283827653b904fCee2B085a4bfcE1575D5780dd",
+        "balance": "0.0006786458",
+        "target": "0.0005",
+        "topUp": "0"
+      },
+      "boss": {
+        "address": "0xFbb759293f32e93905Cb3CE496Dc5bC8784819AD",
+        "balance": "0.000906674",
+        "target": "0.00056",
+        "topUp": "0"
+      },
+      "worker-research": {
+        "address": "0x495F005069c2B9eFd9d777247A372d1799A9DA74",
+        "balance": "0.000033868",
+        "target": "0.000005",
+        "topUp": "0"
+      },
+      "worker-summary": {
+        "address": "0x093F1c377252322ddDD4A6075313F34feEc70D5D",
+        "balance": "0.000033868",
+        "target": "0.000005",
+        "topUp": "0"
+      },
+      "worker-translation": {
+        "address": "0xb6438d6b0033C99e5C8065231174f0221271398b",
+        "balance": "0.000027736",
+        "target": "0.00001",
+        "topUp": "0"
+      },
+      "auditor": {
+        "address": "0xD523E9F0A7Bad1830bf539600Ba4b8c7b7ECA134",
+        "balance": "0",
+        "target": "0",
+        "topUp": "0"
+      },
+      "demo-owner": {
+        "address": "0x12FE2a947d947ecc0191A9d8D6941D73f77F51d0",
+        "balance": "0.0001847891",
+        "target": "0",
+        "topUp": "0"
+      }
+    },
+    "needed": "0.0005",
+    "missing": "0",
+    "sufficient": true
+  },
+  {
+    "profile": "public-v1",
+    "plan": "three-runs",
+    "completed": 2,
+    "remaining": 1,
+    "rpc": "https://bsc-testnet-rpc.publicnode.com",
+    "time": "2026-12-16T13:48:49.674Z",
+    "chainId": 97,
+    "block": "148821546",
+    "gasGwei": "0.1",
+    "taskCount": "20",
+    "originalPayments": "12",
+    "demoPayments": "8",
+    "demoBoss": "0xFbb759293f32e93905Cb3CE496Dc5bC8784819AD",
+    "wallets": {
+      "deployer": {
+        "address": "0x7283827653b904fCee2B085a4bfcE1575D5780dd",
+        "balance": "0.0006786458",
+        "target": "0.0005",
+        "topUp": "0"
+      },
+      "boss": {
+        "address": "0xFbb759293f32e93905Cb3CE496Dc5bC8784819AD",
+        "balance": "0.000906674",
+        "target": "0.00056",
+        "topUp": "0"
+      },
+      "worker-research": {
+        "address": "0x495F005069c2B9eFd9d777247A372d1799A9DA74",
+        "balance": "0.000033868",
+        "target": "0.000005",
+        "topUp": "0"
+      },
+      "worker-summary": {
+        "address": "0x093F1c377252322ddDD4A6075313F34feEc70D5D",
+        "balance": "0.000033868",
+        "target": "0.000005",
+        "topUp": "0"
+      },
+      "worker-translation": {
+        "address": "0xb6438d6b0033C99e5C8065231174f0221271398b",
+        "balance": "0.000027736",
+        "target": "0.00001",
+        "topUp": "0"
+      },
+      "auditor": {
+        "address": "0xD523E9F0A7Bad1830bf539600Ba4b8c7b7ECA134",
+        "balance": "0",
+        "target": "0",
+        "topUp": "0"
+      },
+      "demo-owner": {
+        "address": "0x12FE2a947d947ecc0191A9d8D6941D73f77F51d0",
+        "balance": "0.0001847891",
+        "target": "0",
+        "topUp": "0"
+      }
+    },
+    "needed": "0.0005",
+    "missing": "0",
+    "sufficient": true
+  },
+  {
+    "profile": "public-v1",
+    "plan": "three-runs",
+    "completed": 3,
+    "remaining": 0,
+    "rpc": "https://bsc-testnet-rpc.publicnode.com",
+    "time": "2026-12-16T13:54:43.383Z",
+    "chainId": 97,
+    "block": "148822330",
+    "gasGwei": "0.1",
+    "taskCount": "24",
+    "originalPayments": "12",
+    "demoPayments": "12",
+    "demoBoss": "0xFbb759293f32e93905Cb3CE496Dc5bC8784819AD",
+    "wallets": {
+      "deployer": {
+        "address": "0x7283827653b904fCee2B085a4bfcE1575D5780dd",
+        "balance": "0.0006786458",
+        "target": "0.0005",
+        "topUp": "0"
+      },
+      "boss": {
+        "address": "0xFbb759293f32e93905Cb3CE496Dc5bC8784819AD",
+        "balance": "0.0004018345",
+        "target": "0",
+        "topUp": "0"
+      },
+      "worker-research": {
+        "address": "0x495F005069c2B9eFd9d777247A372d1799A9DA74",
+        "balance": "0.000030802",
+        "target": "0",
+        "topUp": "0"
+      },
+      "worker-summary": {
+        "address": "0x093F1c377252322ddDD4A6075313F34feEc70D5D",
+        "balance": "0.000030802",
+        "target": "0",
+        "topUp": "0"
+      },
+      "worker-translation": {
+        "address": "0xb6438d6b0033C99e5C8065231174f0221271398b",
+        "balance": "0.000021604",
+        "target": "0",
+        "topUp": "0"
+      },
+      "auditor": {
+        "address": "0xD523E9F0A7Bad1830bf539600Ba4b8c7b7ECA134",
+        "balance": "0",
+        "target": "0",
+        "topUp": "0"
+      },
+      "demo-owner": {
+        "address": "0x12FE2a947d947ecc0191A9d8D6941D73f77F51d0",
+        "balance": "0.0001847891",
+        "target": "0",
+        "topUp": "0"
+      }
+    },
+    "needed": "0.0005",
+    "missing": "0",
+    "sufficient": true
+  }
+]

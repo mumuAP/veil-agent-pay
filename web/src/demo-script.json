@@ -1,0 +1,48 @@
+[
+  {
+    "title": "Confidential by design",
+    "caption": "Follow a research brief from assignment to settlement. Only authorized roles can decrypt the results."
+  },
+  { "title": "Build the team", "caption": "The owner registers one boss, three workers and an independent auditor." },
+  {
+    "title": "Encrypt the limits",
+    "caption": "The workspace budget and each worker’s limit are encrypted before they reach the contract."
+  },
+  {
+    "title": "Prepare the funds",
+    "caption": "The boss shields mock USDC and grants the contract permission to pay. Existing funds and approvals are reused."
+  },
+  {
+    "title": "Assign and complete",
+    "caption": "The boss posts three public briefs. Each worker signs its own completion. Agent work is simulated."
+  },
+  {
+    "title": "Pay the agents",
+    "caption": "The boss encrypts each payment. The contract compares both limits without learning the amount."
+  },
+  { "title": "Read my income", "caption": "Research decrypts its own cumulative income with a signed permit." },
+  {
+    "title": "Test a private boundary",
+    "caption": "Research requests Summary’s income. The access control list should reject the request."
+  },
+  {
+    "title": "Audit the total",
+    "caption": "The auditor can read combined spending. An individual worker’s income stays private."
+  },
+  {
+    "title": "Check owner access",
+    "caption": "The owner sees the budget and total spending. The owner cannot directly decrypt individual income."
+  },
+  {
+    "title": "See the public record",
+    "caption": "Observers see task descriptions, addresses, timestamps and receipts. Payment amounts remain encrypted."
+  },
+  {
+    "title": "Test the worker cap",
+    "caption": "An over-cap payment settles at encrypted zero. Translation verifies that its income is unchanged."
+  },
+  {
+    "title": "Settlement complete",
+    "caption": "Inspect the receipts and access checks below, or explore the open-source contract on GitHub."
+  }
+]

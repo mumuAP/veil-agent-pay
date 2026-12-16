@@ -30,3 +30,9 @@ secrets/
 tools/node_modules/
 tools/package-lock.json
 abi/
+
+web/node_modules/
+web/dist/
+web/package-lock.json
+web/src/VeilAgentPay.json
+web/src/bscTestnet.json

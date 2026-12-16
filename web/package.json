@@ -1,0 +1,29 @@
+{
+  "name": "veil-agent-pay-web",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "dev": "vite",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@zama-fhe/sdk": "3.9.2",
+    "@zama-fhe/react-sdk": "3.9.2",
+    "react": "^19",
+    "react-dom": "^19",
+    "viem": "2.55.19",
+    "lucide-react": "latest",
+    "@tanstack/react-query": "^5",
+    "@fontsource-variable/inter": "latest"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "vite": "^8",
+    "@vitejs/plugin-react": "^6",
+    "typescript": "^6",
+    "playwright": "latest"
+  }
+}

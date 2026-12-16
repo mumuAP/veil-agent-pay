@@ -39,3 +39,24 @@ for (const row of objects) {
   check(git('cat-file', '-p', id));
 }
 console.log('PASS:', files.length, 'files, index and', objects.length, 'history objects. Local credentials excluded.');
+
+// Scan the actual Vite assets, even though dist is excluded by Git.
+let assets = 0;
+function scanOutput(path) {
+  for (const f of readdirSync(path, { withFileTypes: true })) {
+    const p = join(path, f.name);
+    if (f.isSymbolicLink()) throw Error('Unexpected symlink in build');
+    if (f.isDirectory()) {
+      scanOutput(p);
+      continue;
+    }
+    if (/\.map$|wallets\.json$|\.env|\.key$/i.test(f.name)) throw Error('Unexpected file in build');
+    check(readFileSync(p, 'utf8'));
+    assets++;
+  }
+}
+if (existsSync('web/dist')) {
+  scanOutput('web/dist');
+  if (!existsSync('web/dist/index.html') || !assets) throw Error('Incomplete frontend build');
+  console.log('PASS:', assets, 'static assets scanned.');
+} else if (process.argv.includes('--web')) throw Error('Build web before scanning');
