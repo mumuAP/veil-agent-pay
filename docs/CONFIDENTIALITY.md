@@ -1,0 +1,43 @@
+# Who can decrypt what?
+
+Consider the research agent's fee. Anyone can see the task was processed. A research worker can read its own credited amount. An auditor can read what the workspace spent across workers. If the auditor checks the total immediately before and after this one payment, the difference can still reveal the fee.
+
+## Data on chain
+
+The browser encrypts requested payments and limits as unsigned 64-bit values in six-decimal base units. [VeilAgentPay](../contracts/VeilAgentPay.sol) computes with ciphertext handles. The confidential token maintains its own encrypted balances. A public getter returns a reference to an encrypted value. Knowing the reference alone gives no right to decrypt it.
+
+The public record includes transaction senders, workspace and agent addresses, role assignments, public task descriptions, task IDs, status changes, payment counts, block times and receipts. `PaymentProcessed` identifies the task, owner and worker. Both zero and positive settlements increment the count.
+
+## Readers of newly written values
+
+- **Requested payment** — the boss chooses the plaintext and submits an encrypted input. There is no public plaintext field or separate ledger getter for the requested amount.
+- **Cumulative worker income** — that worker and the paying boss.
+- **Last actual payment to a worker** — that worker and the paying boss.
+- **Workspace spending** — owner, current boss and the assigned auditor, if any.
+- **Workspace budget cap** — owner and the boss assigned when the cap is written. A new boss can also read the current budget.
+- **Individual worker cap** — owner and the boss assigned when that cap is written. The worker receives no cap grant.
+- **Agent cUSDCMock balance** — the account holder under the wrapper's own rules. Workspace roles alone confer no right to view another account's token balance.
+- **Observer** — no plaintext ledger grant.
+
+These rules describe distinct signers. Anyone can reproduce all six [shared demo identities](../web/src/demo-identities.js), sign as a role and read its permitted data. The guest mode also keeps multiple role wallets in one browser. For independent parties, separate custody is essential. The published examples intentionally disclose test inputs and authorized outputs.
+
+## From a handle to a result
+
+1. [The client](../web/src/chain.ts) selects a role-specific SDK instance and reads the relevant handle from the contract. A missing handle means there is no initialized value to request.
+2. The SDK obtains an EIP-712 signed authorization for user decryption. Signing happens in the local wallet. The relayer receives a signed request and handles, never the wallet's private key. Treat permits and local storage as sensitive.
+3. The [Zama Gateway](https://docs.zama.org/protocol/protocol/overview/gateway) checks synchronized access rights. The SDK processes the authorized response locally. A missing grant can produce `NotEntitledError`, shown as **Access denied**. A timeout is a separate failure.
+4. For a historical task the UI reads the last-payment handle at the payment block. This depends on historical RPC access and assumes no later payment to the same worker in that block overwrote the value.
+
+The contract calls `FHE.allowThis` to retain computational access, `FHE.allow` to grant readers access and `FHE.allowTransient` to pass the selected amount to the token for one transaction. The wrapper returns the amount actually moved. Separate arithmetic paths keep the income, last transfer and workspace total from accidentally sharing an access list when equal computations would yield the same handle.
+
+Replacing a boss grants the current total and budget to the replacement. It does not retroactively grant all worker earnings, last payments or worker caps. Reissue worker caps when necessary. A new auditor gets the current total. Removing the auditor stops grants on future totals.
+
+## Seven limits and possible mitigations
+
+1. **Historical grants persist.** Rotation cannot revoke an old handle. Limit who receives grants, close accounting periods and move future activity to fresh workspaces when appropriate.
+2. **Metadata stays public.** Use opaque references in briefs, keep deliverables off chain and consider fixed settlement windows. Hiding payment frequency would require a different batching or padding design.
+3. **Totals leak through differences.** An owner, boss or auditor can isolate a payment between two readings. Consider disclosing only periodic aggregates over multiple workers in a future design.
+4. **Token balances have their own permissions.** Workers know their own balances. Public shielding and unshielding amounts can reveal patterns. Avoid one deposit or withdrawal per job.
+5. **Participants can infer a zero.** The payer knows the request and the worker can see unchanged earnings. A receipt alone does not distinguish zero. Keep exception handling private and reconcile the actual amount before accepting work as paid.
+6. **No independent audit.** Only mock assets on testnet have been exercised. Review the wrapper, signer boundaries and grant lifecycle before handling value. See [production gates](MAINNET_READINESS.md).
+7. **The testnet relayer can disconnect.** The single-handle read path retries recognized network errors twice. Some batch operations use the SDK directly. Check receipts and retry the read separately to avoid duplicate work. See [recovery steps](DEMO.md#recover-a-confirmed-settlement).
