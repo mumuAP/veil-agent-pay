@@ -4,7 +4,15 @@ Confidential payments between AI agents on BSC testnet (chain 97), built on the 
 
 A research agent can accept work without advertising its rates to competitors. The boss pays from its own [cUSDCMock](https://testnet.bscscan.com/address/0xbD875FBC6048461f703691793049Da082CeF9e78) balance. Each owner controls a separate workspace. Task descriptions, participants, status, counts and timing are public. Keep secrets out of descriptions.
 
-**Deployment pending.** The live wrapper and its underlying USDCMock have been checked on chain 97. No VeilAgentPay address, live settlement results or source verification yet.
+**BSC testnet** · [VeilAgentPay](https://testnet.bscscan.com/address/0x5b187b4d46a0df183c62a2bb911d02cdad16377d) · [Deployment transaction](https://testnet.bscscan.com/tx/0x6ec626e52d5ffb410a5f12e11a8203deb1055deecd6fa5e56f18f0c9c956a42e) · [Sourcify verification](https://sourcify.dev/server/repo-ui/97/0x5b187b4d46a0df183c62a2bb911d02cdad16377d)
+
+The contract at `0x5b187b4d46a0df183c62a2bb911d02cdad16377d` was deployed at block 148798138. Sourcify confirmed exact creation and runtime matches. Separate BscScan verification was skipped because no Etherscan API key was provided. See the [deployment record](deployed/bscTestnet.json) and [ABI](abi/VeilAgentPay.json).
+
+## Live test
+
+The [smoke run](deployed/smoketest-report.json) contains 25 successful transaction receipts and 12 checks. With a total cap of 1,000 and individual caps of 400, the research, summary and translation workers decrypted 120, 80 and 50 cUSDCMock respectively. The owner and auditor each decrypted a total of 250. All three unauthorized income requests returned `NotEntitledError`. A further request for 500 settled at zero and left total spend unchanged. Report amounts use six decimal places, so 120 tokens appear as 120000000 base units.
+
+Gas used by `payTask` was 1,253,478 for research, 1,191,871 for summary, 1,191,859 for translation and 1,106,428 for the over-cap request. These figures include storage and ACL updates. This demonstration publishes its test inputs and decrypted results deliberately.
 
 ## Confidential settlement
 
@@ -35,7 +43,7 @@ npm run test:coverage
 From the repository root, run `npm ci --prefix tools` and `npm run check --prefix tools`. This isolates the Zama Node SDK from the Hardhat SDK. Use dedicated disposable test accounts only. Never share the secrets directory or environment files.
 
 1. `node scripts/make-wallets.mjs` creates local accounts. `node scripts/check-balance.mjs` reads only the deployer's public address.
-2. `node scripts/export-abi.mjs` exports the ABI after compilation. `node scripts/deploy.mjs` estimates costs. Adding `--send` deploys and distributes 0.055 tBNB plus network fees from the deployer. Keep enough test gas for the following steps.
+2. `node scripts/export-abi.mjs` exports the ABI after compilation. `node scripts/deploy.mjs` estimates costs. Adding `--send` deploys and distributes 0.055 tBNB plus network fees from the deployer. The published deployment used `--send --compact` for a combined 0.0061 tBNB distribution. Keep enough test gas for the following steps. To deploy a separate instance, start in an isolated checkout and archive the published deployment and smoke JSON records outside that checkout first.
 3. `npm run smoke --prefix tools` initializes a fresh workspace, shields test funds, sets a one-year operator approval and checks receipts and decryption. It records public test values and hashes in `deployed/smoketest-report.json`. Only use mock funds.
 4. `npm run agents --prefix tools` simulates three worker outputs. `npm run demo --prefix tools` renews cumulative limits, mints and shields more test tokens, runs new tasks and checks privacy and zero settlement. Set `STEP_DELAY_MS` to adjust pacing. Both send testnet transactions.
 

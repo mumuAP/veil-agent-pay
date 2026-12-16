@@ -23,7 +23,7 @@ type Report = {
   chainId: number;
   contract: Hex;
   transactions: Record<string, Tx>;
-  checks: Record<string, { expected: string; actual: string; passed: boolean }>;
+  checks: Record<string, { expected: string; actual: string; passed: boolean; errorType?: string }>;
   passed: boolean;
 };
 const results = [
@@ -134,6 +134,8 @@ async function run(mode: Mode) {
         throw e;
       console.log('Expected ACL rejection', e instanceof Error ? e.name : 'unknown');
       check(name, 'ACL rejected', 'ACL rejected');
+      report.checks[name].errorType = e instanceof Error ? e.name : 'unknown';
+      save();
       return;
     }
     check(name, 'ACL rejected', 'decrypted');

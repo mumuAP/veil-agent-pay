@@ -6,13 +6,21 @@ import { connect, token, registry, underlying, verifyToken } from './network.mjs
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const path = 'deployed/bscTestnet.json';
 const pending = 'secrets/deployment-progress.json';
-const shares = {
-  boss: '0.02',
-  'demo-owner': '0.02',
-  'worker-research': '0.005',
-  'worker-summary': '0.005',
-  'worker-translation': '0.005',
-};
+const shares = process.argv.includes('--compact')
+  ? {
+      boss: '0.005',
+      'demo-owner': '0.0005',
+      'worker-research': '0.0002',
+      'worker-summary': '0.0002',
+      'worker-translation': '0.0002',
+    }
+  : {
+      boss: '0.02',
+      'demo-owner': '0.02',
+      'worker-research': '0.005',
+      'worker-summary': '0.005',
+      'worker-translation': '0.005',
+    };
 async function start() {
   const { client, url } = await connect();
   await verifyToken(client);
@@ -27,13 +35,20 @@ async function start() {
   if (process.argv[2] !== '--send') return;
   if (existsSync(path)) throw Error('Deployment record exists. Refusing duplicate deployment.');
   const state = existsSync(pending) ? read(pending) : { funding: {} };
+  if (state.shares && JSON.stringify(state.shares) !== JSON.stringify(shares))
+    throw Error('Resume with the same funding profile');
+  state.shares = shares;
   const reserve = Object.entries(shares).reduce(
     (sum, [name, value]) => (state.funding[name] ? sum : sum + parseEther(value)),
     0n,
   );
   if (balance < reserve + price * (state.hash ? 200000n : cost + 200000n) * 2n + parseEther('0.001'))
     throw Error('Insufficient testnet gas reserve');
-  const account = privateKeyToAccount(read('secrets/wallets.json').deployer.privateKey);
+  const wallets = read('secrets/wallets.json');
+  for (const role of Object.keys(shares)) {
+    if (privateKeyToAccount(wallets[role].privateKey).address !== addresses[role]) throw Error('Recipient mismatch');
+  }
+  const account = privateKeyToAccount(wallets.deployer.privateKey);
   if (account.address !== deployer || (await client.getChainId()) !== 97) throw Error('Signer or network mismatch');
   const wallet = createWalletClient({ chain: bscTestnet, account, transport: http(url, { retryCount: 0 }) });
   const save = () => writeFileSync(pending, JSON.stringify(state, null, 2));
@@ -78,6 +93,7 @@ async function start() {
         fhevmSolidity: read('node_modules/@fhevm/solidity/package.json').version,
         timestamp: new Date(Number(block.timestamp) * 1000).toISOString(),
         funding: state.funding,
+        fundingAmountsTBNB: shares,
       },
       null,
       2,
