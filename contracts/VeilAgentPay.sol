@@ -229,4 +229,3 @@ contract VeilAgentPay is ZamaBscConfig {
     function getBudgetCap(address owner) external view returns (euint64) { return spaces[owner].budget; }
     function getWorkerCap(address owner, address worker) external view returns (euint64) { return spaces[owner].workers[worker].cap; }
 }
-
