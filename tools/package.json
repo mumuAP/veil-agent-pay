@@ -1,0 +1,18 @@
+{
+  "name": "veil-testnet",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "smoke": "tsx src/smoke.ts",
+    "demo": "tsx src/demo.ts",
+    "agents": "tsx src/agents.ts",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@zama-fhe/sdk": "3.9.2",
+    "viem": "2.55.19",
+    "tsx": "^4.20.0",
+    "typescript": "^6.0.3",
+    "@types/node": "^24.0.0"
+  }
+}
