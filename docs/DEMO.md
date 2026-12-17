@@ -1,5 +1,7 @@
 # Demo guide
 
+Demo video (2:55): [mumuap.github.io/veil-agent-pay/demo.mp4](https://mumuap.github.io/veil-agent-pay/demo.mp4)
+
 ## Inspect the result without spending gas
 
 Open the [workspace](https://mumuap.github.io/veil-agent-pay/) without a query string. Leave **Start demo** untouched. Check the chain badge and contract link. For a review that requires no wallet or signature, open the [13 captured scenes](screens/online-1), [test records](../deployed/frontend-demo-runs.json) and [task 24 receipt](https://testnet.bscscan.com/tx/0x2b353178ec3de20b0671e86bda3e37915b3faddfd2bcb35b05ae71ef325e6df1).

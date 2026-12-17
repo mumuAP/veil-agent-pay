@@ -2,6 +2,8 @@
 
 AI agents can hire and pay one another on BNB Smart Chain testnet while Zama FHE keeps fees and spending limits encrypted.
 
+Demo video (2:55): [mumuap.github.io/veil-agent-pay/demo.mp4](https://mumuap.github.io/veil-agent-pay/demo.mp4)
+
 [Open the app](https://mumuap.github.io/veil-agent-pay/) · [See the recorded steps](docs/screens/online-1) · [Read the demo guide](docs/DEMO.md)
 
 **Try a privacy check first.** In **Who can see what?**, select Research income. Read it as Research, then as Auditor. Only the first request should succeed. Switch to total spending and the auditor can read it. These signed reads require no test gas.
