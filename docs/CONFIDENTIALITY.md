@@ -32,6 +32,12 @@ The contract calls `FHE.allowThis` to retain computational access, `FHE.allow` t
 
 Replacing a boss grants the current total and budget to the replacement. It does not retroactively grant all worker earnings, last payments or worker caps. Reissue worker caps when necessary. A new auditor gets the current total. Removing the auditor stops grants on future totals.
 
+## Known behaviors
+
+- **Boss handover.** `payTask` requires the caller to be both the boss that posted the task and the current boss. If the owner replaces the boss after completion, neither boss can settle that task. Reinstating the original boss lets it settle its own tasks again, but blocks settlement of completed tasks posted by the replacement. There is no way to cancel or reassign tasks. Before launch, define a handover process that settles outstanding work before each rotation.
+- **Default workspace.** Any address can name an eligible boss for its own workspace without the boss's consent. If the boss has no default, `defaultOwner` records the first owner to do so. `postTask` uses that default, which may differ from the intended workspace. The [CLI](../tools/src/run.ts) and [web app](../web/src/workspace.ts) both call `postTaskFor` with an explicit owner. Shared agents should always use `postTaskFor`.
+- **Worker deactivation.** `setWorkerActive(worker, false)` blocks new assignments only. The boss can still pay for completed tasks, so deactivation preserves the worker's ability to receive payment for work already done.
+
 ## Seven limits and possible mitigations
 
 1. **Historical grants persist.** Rotation cannot revoke an old handle. Limit who receives grants, close accounting periods and move future activity to fresh workspaces when appropriate.

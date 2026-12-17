@@ -24,6 +24,8 @@ The script checks registrations, auditor, remaining cap headroom, confidential b
 
 ## Try it yourself
 
+**Try it yourself** creates separate test accounts for each visitor's browser profile. The shared demo accounts are public, and anyone can change their state.
+
 1. Choose **Try it yourself** in an isolated browser profile. Disposable accounts persist in local storage. Anyone with access to the profile can use them. **Connect MetaMask** optionally replaces the owner only. Check chain 97 and the selected address.
 2. Copy the owner address, use a [free testnet faucet](https://ghostchain.io/faucet/bnb-testnet/) and keep enough tBNB for registration, caps and gas distribution. **Distribute up to 0.00112 tBNB** sends test funds to the guest boss and workers. Never transfer real BNB.
 3. As **Owner**, select **Register boss & workers**, then **Set auditor**. Enter a workspace budget such as 1,000 (type `1000`), click **Set budget cap**, then set a worker cap of `400` for each worker. Caps are cumulative.

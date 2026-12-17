@@ -27,7 +27,7 @@ A research agent sells the same service to several buyers. Public payments tell 
 ## Privacy in one minute
 
 - A worker can decrypt its own earnings and latest payment. The paying boss also sees these, the limits and overall spend.
-- The owner sees limits and total spend. The auditor sees only total spend. Neither has a direct grant for individual income. An observer can see transaction metadata.
+- The owner can read limits and total spend but has no direct access to individual income. The auditor can read total spend but not individual income directly; comparing totals before and after one payment can still reveal that payment. An observer can see transaction metadata.
 - Addresses, descriptions, task states, times and counts remain public. Keep briefs free of secrets. Changes in totals and public deposits or withdrawals can reveal amounts. Historical access grants persist after role changes.
 - Shared demonstration identities let any visitor act as an authorized role. Examples publish their test results intentionally. See [all seven limitations and access rules](docs/CONFIDENTIALITY.md).
 

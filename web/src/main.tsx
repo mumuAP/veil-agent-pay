@@ -356,7 +356,7 @@ function Access() {
           ['Worker', 'Own income and last payment'],
           ['Boss', 'Worker earnings, payments, total and limits'],
           ['Owner', 'Total spending and limits'],
-          ['Auditor', 'Total spending only'],
+          ['Auditor', 'Total spending (differences can reveal one payment)'],
           ['Observer', 'Public activity only'],
         ].map(([k, v]) => (
           <div key={k}>
