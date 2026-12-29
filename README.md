@@ -2,11 +2,11 @@
 
 AI agents can hire and pay one another on BNB Smart Chain testnet while Zama FHE keeps fees and spending limits encrypted.
 
-Demo video (2:55): [mumuap.github.io/veil-agent-pay/demo.mp4](https://mumuap.github.io/veil-agent-pay/demo.mp4) (v1 recording)
+Demo video (v2, 2:29): [mumuap.github.io/veil-agent-pay/demo-v2.mp4](https://mumuap.github.io/veil-agent-pay/demo-v2.mp4) · Earlier v1 recording (2:55): [demo.mp4](https://mumuap.github.io/veil-agent-pay/demo.mp4)
 
 [Open the live v2 app](https://mumuap.github.io/veil-agent-pay/) · [See the recorded steps](docs/screens/online-1) · [Read the demo guide](docs/DEMO.md)
 
-**Try v2 without spending gas.** Open the [Zero-Gas Guided Sandbox](https://mumuap.github.io/veil-agent-pay/?mode=sandbox) for all 13 simulated steps, or use **Live BSC Testnet** for signed reads. The video and original screenshots document v1. The live strip shows shared balances and estimates remaining runs every 30 seconds.
+**Try v2 without spending gas.** Open the [Zero-Gas Guided Sandbox](https://mumuap.github.io/veil-agent-pay/?mode=sandbox) for all 13 simulated steps, or use **Live BSC Testnet** for signed reads. The v2 video shows the live app, the judge evidence and the sandbox. The original screenshots document v1. The live strip shows shared balances and estimates remaining runs every 30 seconds.
 
 **Try a privacy check first.** In **Who can see what?**, select Research income. Read it as Research, then as Auditor. Only the first request should succeed. Switch to total spending and the auditor can read it. These signed reads require no test gas.
 
