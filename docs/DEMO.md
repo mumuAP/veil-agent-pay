@@ -1,10 +1,10 @@
 # Demo guide
 
-Demo video (2:55): [mumuap.github.io/veil-agent-pay/demo.mp4](https://mumuap.github.io/veil-agent-pay/demo.mp4)
+[Demo video (v2, 2:29)](https://mumuap.github.io/veil-agent-pay/demo-v2.mp4) · Earlier v1 recording (2:55): [mumuap.github.io/veil-agent-pay/demo.mp4](https://mumuap.github.io/veil-agent-pay/demo.mp4)
 
 ## Pick a mode
 
-The [hosted app](https://mumuap.github.io/veil-agent-pay/) runs v2. [Open the sandbox](https://mumuap.github.io/veil-agent-pay/?mode=sandbox) to start without a wallet. The video and original screenshots show v1. Run v2 locally with `npm --prefix web run build` and `npm --prefix web run preview`. Append `?mode=sandbox` to the printed app URL for **Zero-Gas Guided Sandbox**. The page always displays **SIMULATED SANDBOX (NO ON-CHAIN TX)**. Choose **Auto play** or **Next**. Set the daily cap to 200 to see the third payment go to zero. The last two scenes show a per-task violation, daily exhaustion and recovery after midnight UTC. Sandbox values never become live evidence.
+The [hosted app](https://mumuap.github.io/veil-agent-pay/) runs v2. [Open the sandbox](https://mumuap.github.io/veil-agent-pay/?mode=sandbox) to start without a wallet. The 2:29 video shows v2. The original screenshots show v1. Run v2 locally with `npm --prefix web run build` and `npm --prefix web run preview`. Append `?mode=sandbox` to the printed app URL for **Zero-Gas Guided Sandbox**. The page always displays **SIMULATED SANDBOX (NO ON-CHAIN TX)**. Choose **Auto play** or **Next**. Set the daily cap to 200 to see the third payment go to zero. The last two scenes show a per-task violation, daily exhaustion and recovery after midnight UTC. Sandbox values never become live evidence.
 
 Choose **Live BSC Testnet** to return to chain 97 without starting transactions. Check the contract address and shared balances at the top. To inspect the public chain without signing anything, run `npm run verify:live` from the root. Add `-- --write` to refresh [the JSON snapshot](../JUDGE_EVIDENCE.md). This cannot reveal private amounts.
 

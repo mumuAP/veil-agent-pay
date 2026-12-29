@@ -59,7 +59,7 @@ A research agent sells the same service to several buyers. Public payments tell 
 
 ## Reproduce without funds
 
-Use Git, Node.js 24.16.0 and npm 11. Check out `feat/v2-caps-sandbox` and run these commands from the repository root. The initial installation and compiler download require network access. Local tests use Hardhat's FHE simulation. No credentials or live transactions are required.
+Use Git, Node.js 24.16.0 and npm 11. Check out `main` and run these commands from the repository root. The initial installation and compiler download require network access. Local tests use Hardhat's FHE simulation. No credentials or live transactions are required.
 
 ```sh
 npm ci

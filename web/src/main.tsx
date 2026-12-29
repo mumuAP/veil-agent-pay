@@ -37,7 +37,7 @@ import './guide.css';
 import { Modes, GasStrip, Sandbox } from './Guide';
 import { v2 } from './chain';
 
-const github = 'https://github.com/mumuAP/veil-agent-pay/tree/feat/v2-caps-sandbox';
+const github = 'https://github.com/mumuAP/veil-agent-pay/tree/main';
 const scan = 'https://testnet.bscscan.com/';
 const q = new QueryClient({ defaultOptions: { queries: { retry: 1 } } });
 const captions = [
