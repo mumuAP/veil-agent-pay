@@ -36,3 +36,6 @@ web/dist/
 web/package-lock.json
 web/src/VeilAgentPay.json
 web/src/bscTestnet.json
+
+# Private, locally excluded submission drafts
+submission/

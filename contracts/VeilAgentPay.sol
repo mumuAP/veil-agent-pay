@@ -25,7 +25,15 @@ contract VeilAgentPay is ZamaBscConfig {
         euint64 earned;
         euint64 last;
     }
+    struct Receipt {
+        euint64 amount;
+        ebool executed;
+    }
     struct Workspace {
+        euint64 maxPerTask;
+        euint64 dailyCap;
+        euint64 dailySpent;
+        uint256 day;
         address boss;
         address auditor;
         address[] roster;
@@ -40,7 +48,12 @@ contract VeilAgentPay is ZamaBscConfig {
     mapping(address => Workspace) private spaces;
     mapping(uint256 => Task) private tasks;
     mapping(address => address) public defaultOwner;
+    mapping(uint256 => Receipt) private receipts;
     bool private paying;
+
+    event TaskLimitSet(address indexed owner);
+    event DailyCapSet(address indexed owner);
+    event TaskDisclosed(uint256 indexed taskId, address indexed auditor);
 
     error ZeroAddress();
     error RoleConflict();
@@ -92,6 +105,9 @@ contract VeilAgentPay is ZamaBscConfig {
         if (defaultOwner[boss] == address(0)) defaultOwner[boss] = msg.sender;
         if (FHE.isInitialized(s.spent)) FHE.allow(s.spent, boss);
         if (FHE.isInitialized(s.budget)) FHE.allow(s.budget, boss);
+        if (FHE.isInitialized(s.maxPerTask)) FHE.allow(s.maxPerTask, boss);
+        if (FHE.isInitialized(s.dailyCap)) FHE.allow(s.dailyCap, boss);
+        if (FHE.isInitialized(s.dailySpent)) FHE.allow(s.dailySpent, boss);
         emit BossSet(msg.sender, boss);
     }
 
@@ -191,6 +207,54 @@ contract VeilAgentPay is ZamaBscConfig {
         return FHE.and(FHE.ge(next, accrued), FHE.le(next, cap));
     }
 
+    /// @notice Optional v2 limits. An explicitly configured zero blocks all positive payments.
+    function setMaxPerTask(externalEuint64 input, bytes calldata proof) external {
+        spaces[msg.sender].maxPerTask = _cap(input, proof);
+        emit TaskLimitSet(msg.sender);
+    }
+
+    function setDailyCap(externalEuint64 input, bytes calldata proof) external {
+        spaces[msg.sender].dailyCap = _cap(input, proof);
+        emit DailyCapSet(msg.sender);
+    }
+
+    function getMaxPerTask(address owner) external view returns (euint64) { return spaces[owner].maxPerTask; }
+    function getDailyCap(address owner) external view returns (euint64) { return spaces[owner].dailyCap; }
+
+    /// @notice A zero handle denotes no settlement yet on this UTC day.
+    function getDailySpent(address owner) public view returns (euint64) {
+        Workspace storage s = spaces[owner];
+        return s.day == block.timestamp / 1 days ? s.dailySpent : euint64.wrap(bytes32(0));
+    }
+
+    function getReceipt(uint256 id) external view returns (euint64 amount, ebool executed) {
+        if (_task(id).status != Status.Paid) revert WrongStatus();
+        return (receipts[id].amount, receipts[id].executed);
+    }
+
+    /// @notice This grant persists. No workspace-wide audit role is required.
+    function discloseTask(uint256 taskId, address auditor) external {
+        Task storage t = _task(taskId);
+        if (msg.sender != t.boss || msg.sender != spaces[t.owner].boss) revert NotBoss();
+        if (paying || t.status != Status.Paid) revert WrongStatus();
+        if (auditor == address(0)) revert ZeroAddress();
+        Receipt storage r = receipts[taskId];
+        FHE.allow(r.amount, auditor);
+        FHE.allow(r.executed, auditor);
+        emit TaskDisclosed(taskId, auditor);
+    }
+
+    function _record(uint256 id, address worker, euint64 moved) private {
+        // Two XORs preserve the value and give each receipt its own computation path.
+        Receipt storage r = receipts[id];
+        r.amount = FHE.xor(FHE.xor(moved, uint64(id)), uint64(id));
+        _grant(r.amount, worker, msg.sender);
+        r.executed = FHE.ne(r.amount, uint64(0));
+        FHE.allowThis(r.executed);
+        FHE.allow(r.executed, worker);
+        FHE.allow(r.executed, msg.sender);
+    }
+
     /// @notice Process a completed task once, including zero-value settlements.
     /// @dev A revert on an encrypted decision would disclose it. Select zero in ciphertext
     /// and record only what the token moved, including zero for insufficient funds.
@@ -206,9 +270,18 @@ contract VeilAgentPay is ZamaBscConfig {
         Worker storage w = s.workers[t.worker];
         euint64 amt = FHE.fromExternal(encAmount, inputProof);
         ebool ok = FHE.and(_within(s.spent, amt, s.budget), _within(w.earned, amt, w.cap));
+        euint64 today = getDailySpent(t.owner);
+        // Only configuration presence is public. All limit decisions stay encrypted.
+        if (FHE.isInitialized(s.maxPerTask)) ok = FHE.and(ok, FHE.le(amt, s.maxPerTask));
+        if (FHE.isInitialized(s.dailyCap)) ok = FHE.and(ok, _within(today, amt, s.dailyCap));
         euint64 allowed = FHE.select(ok, amt, FHE.asEuint64(0));
         FHE.allowTransient(allowed, address(token));
         euint64 moved = token.confidentialTransferFrom(msg.sender, t.worker, allowed);
+        _record(taskId, t.worker, moved);
+        s.day = block.timestamp / 1 days;
+        // Distinct from both the worker and lifetime totals, even on day one.
+        s.dailySpent = FHE.xor(FHE.add(today, moved), uint64(0));
+        _grant(s.dailySpent, t.owner, msg.sender);
         w.last = moved;
         // Identical FHE operations can share a handle and therefore all ACL grants.
         // Keep income, token balance and total on separate computation paths.

@@ -1,0 +1,263 @@
+[
+  {
+    "label": "v2-local",
+    "started": "2026-12-29T02:51:06.753Z",
+    "url": "http://127.0.0.1:4188/veil-agent-pay/?demo=auto&speed=fast",
+    "seconds": 230,
+    "gas": 10333985,
+    "tBNB": "0.001035412160",
+    "step": 13,
+    "paused": false,
+    "running": false,
+    "done": true,
+    "error": "",
+    "note": "Four payments processed · Three access checks denied · One zero settlement",
+    "result": "0 cUSDC paid · Income 50 → 50",
+    "owner": "0x12FE2a947d947ecc0191A9d8D6941D73f77F51d0",
+    "proof": [
+      "Research · Income · Research · 120 cUSDC",
+      "Research · Income · denied",
+      "Auditor · Total spent · 250 cUSDC",
+      "Auditor · Income · denied",
+      "Owner · Total spent · 250 cUSDC",
+      "Owner · Income · denied",
+      "0 cUSDC paid · Income 50 → 50"
+    ],
+    "transactions": [
+      {
+        "name": "Register boss",
+        "role": "Owner",
+        "status": "Confirmed",
+        "hash": "0x7f86a2bd206bbaf2ec3407ef194cf5a1f2d1dba56494b34a16aa572a8deb7366",
+        "gas": "85408",
+        "fee": "0.0000085408",
+        "block": "151224885"
+      },
+      {
+        "name": "Register Research",
+        "role": "Owner",
+        "status": "Confirmed",
+        "hash": "0x2da1427baa758184d5c28878e5fb04afe5f769121e997031b79e1bb5c52a1606",
+        "gas": "118675",
+        "fee": "0.0000118675",
+        "block": "151224889"
+      },
+      {
+        "name": "Register Summary",
+        "role": "Owner",
+        "status": "Confirmed",
+        "hash": "0x3f29ba95834fcadcd6052994c23f1826f27c9c30bf8de44aa96914a1343a93b3",
+        "gas": "101575",
+        "fee": "0.0000101575",
+        "block": "151224893"
+      },
+      {
+        "name": "Register Translation",
+        "role": "Owner",
+        "status": "Confirmed",
+        "hash": "0xa7d520fcaaf7a91174d5dc5c03bb0ae44e91c29421bb09b3090de88afe7d8030",
+        "gas": "101611",
+        "fee": "0.0000101611",
+        "block": "151224896"
+      },
+      {
+        "name": "Assign auditor",
+        "role": "Owner",
+        "status": "Confirmed",
+        "hash": "0xf221b0b32ec636dd9d2668003fb30ab4b660905073460e0172e5d83a81495134",
+        "gas": "52196",
+        "fee": "0.0000052196",
+        "block": "151224899"
+      },
+      {
+        "name": "Encrypted budget",
+        "role": "Owner",
+        "status": "Confirmed",
+        "hash": "0x3e52d61e6b18c874fbeac0d2f963ea105e34f5a4e67492b740f211925b295789",
+        "gas": "374827",
+        "fee": "0.0000374827",
+        "block": "151225111"
+      },
+      {
+        "name": "Research · Encrypted cap",
+        "role": "Owner",
+        "status": "Confirmed",
+        "hash": "0x66795a6c62894f0a7ac315223fdceb1f630d531df8b32a9716c960b83e610fad",
+        "gas": "377884",
+        "fee": "0.0000377884",
+        "block": "151225114"
+      },
+      {
+        "name": "Summary · Encrypted cap",
+        "role": "Owner",
+        "status": "Confirmed",
+        "hash": "0x37e1a206fcc143e8fac9c27281add64586ab2ff297c4a6399b4da67a2ec519a1",
+        "gas": "377896",
+        "fee": "0.0000377896",
+        "block": "151225117"
+      },
+      {
+        "name": "Translation · Encrypted cap",
+        "role": "Owner",
+        "status": "Confirmed",
+        "hash": "0xd77920443fb8b2c8a63d7a847837fe715763519df2d24fab4270f004e81f0a8a",
+        "gas": "377884",
+        "fee": "0.0000377884",
+        "block": "151225121"
+      },
+      {
+        "name": "Encrypted task maximum",
+        "role": "Owner",
+        "status": "Confirmed",
+        "hash": "0xca561e99d1d84a1d35d9bb10f9b6de6279a9c1ab52ff24cf85412e386bae63d5",
+        "gas": "374856",
+        "fee": "0.0000374856",
+        "block": "151225123"
+      },
+      {
+        "name": "Encrypted daily cap",
+        "role": "Owner",
+        "status": "Confirmed",
+        "hash": "0x2839a72798a4d8eafe4672fc09e31283a5a6e6f4f7e5c1916c17c6bea71e95e7",
+        "gas": "374840",
+        "fee": "0.000037484",
+        "block": "151225126"
+      },
+      {
+        "name": "Authorize payment contract",
+        "role": "Boss agent",
+        "status": "Confirmed",
+        "hash": "0x639f4a46772a248dae62993da949d4d6c2d72a45dff29bc0840252fbdf8ebd88",
+        "gas": "51210",
+        "fee": "0.000005121",
+        "block": "151225146"
+      },
+      {
+        "name": "Post · Research",
+        "role": "Boss agent",
+        "status": "Confirmed",
+        "hash": "0x2def3958be01c873a6d1aa39fbd67fe38f54baa17042c2c70885a0185d269d22",
+        "gas": "187832",
+        "fee": "0.0000187832",
+        "block": "151225152"
+      },
+      {
+        "name": "Post · Summary",
+        "role": "Boss agent",
+        "status": "Confirmed",
+        "hash": "0x1ada0550b809d5d98af5062966ba0722d008f8a44d2d65aa186686c99facf981",
+        "gas": "125846",
+        "fee": "0.0000125846",
+        "block": "151225155"
+      },
+      {
+        "name": "Post · Translation",
+        "role": "Boss agent",
+        "status": "Confirmed",
+        "hash": "0xb27555f35e3d0b02f125261b6d69a4aa287adab90bfa94a3c87fbf97c7ab184a",
+        "gas": "148117",
+        "fee": "0.0000148117",
+        "block": "151225160"
+      },
+      {
+        "name": "Complete · Research",
+        "role": "Research",
+        "status": "Confirmed",
+        "hash": "0xe41b6392c45b8d8f1818e24200b1fa4fda45abdda22de59d1dd06ce9fee6273a",
+        "gas": "30682",
+        "fee": "0.0000030682",
+        "block": "151225162"
+      },
+      {
+        "name": "Complete · Summary",
+        "role": "Summary",
+        "status": "Confirmed",
+        "hash": "0x15be97714dfd74a375aefb01f419c577a52b1199a1d996d2926a3d80cb2e7db9",
+        "gas": "30682",
+        "fee": "0.0000030682",
+        "block": "151225164"
+      },
+      {
+        "name": "Complete · Translation",
+        "role": "Translation",
+        "status": "Confirmed",
+        "hash": "0xfc04641bb62d6e91783df16ecda92164d6aed469df78c6e2f693b15375d947aa",
+        "gas": "30682",
+        "fee": "0.0000030682",
+        "block": "151225167"
+      },
+      {
+        "name": "Pay · Research",
+        "role": "Boss agent",
+        "status": "Confirmed",
+        "hash": "0x53f7f6ae82098989eba89b255fc93429d5f9daf4999f19804726cc7cf1d4d545",
+        "gas": "1811387",
+        "fee": "0.0001811387",
+        "block": "151225211"
+      },
+      {
+        "name": "Pay · Summary",
+        "role": "Boss agent",
+        "status": "Confirmed",
+        "hash": "0xaa1d2f6f4fbf4d6f54b7c8fb4d4b20ba349e47a7a3820e2a4f831157905593b5",
+        "gas": "1686980",
+        "fee": "0.000168698",
+        "block": "151225214"
+      },
+      {
+        "name": "Pay · Translation",
+        "role": "Boss agent",
+        "status": "Confirmed",
+        "hash": "0x95f40b7048259992eb049a0a4c9e34e1d09c1d7425f8293ed2f77557f75ba7f7",
+        "gas": "1686980",
+        "fee": "0.000168698",
+        "block": "151225219"
+      },
+      {
+        "name": "Post · Translation",
+        "role": "Boss agent",
+        "status": "Confirmed",
+        "hash": "0x9079897878d33db688c64d04e7e8b1d138583747391b339f7477e604b0d0edaa",
+        "gas": "170684",
+        "fee": "0.00001877524",
+        "block": "151225298"
+      },
+      {
+        "name": "Complete · Translation",
+        "role": "Translation",
+        "status": "Confirmed",
+        "hash": "0xebf82c7d4f8eaf1ac218923d2f5ff460f275a8b23e86ebc7fd0e70ce3deb1f28",
+        "gas": "30682",
+        "fee": "0.00000337502",
+        "block": "151225300"
+      },
+      {
+        "name": "Pay · Translation",
+        "role": "Boss agent",
+        "status": "Confirmed",
+        "hash": "0x09425897c2054a87ec58700f6633c7c906e328ffba36c2bee37a279a6b0cb4f6",
+        "gas": "1624569",
+        "fee": "0.0001624569",
+        "block": "151225337"
+      }
+    ],
+    "tasks": ["1", "2", "3", "4"],
+    "signedReads": [
+      {
+        "reader": "Research",
+        "task": "1",
+        "result": "Task #1 · 120 cUSDC · executed = true"
+      },
+      {
+        "reader": "Translation",
+        "task": "4",
+        "result": "Task #4 · 0 cUSDC · executed = false"
+      },
+      {
+        "reader": "Auditor",
+        "task": "1",
+        "result": "Access denied: you are not allowed to decrypt this value"
+      }
+    ]
+  }
+]

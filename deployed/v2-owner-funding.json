@@ -1,0 +1,10 @@
+{
+  "chainId": 97,
+  "blockNumber": 151224817,
+  "gasUsed": "21000",
+  "feeTBNB": "0.0000021",
+  "timestamp": "2026-12-29T02:50:41.000Z",
+  "to": "0x12FE2a947d947ecc0191A9d8D6941D73f77F51d0",
+  "hash": "0x498b3bde4d4c2ebe74b4c5d24a5486e9a9afd45b2c24c5ad08db890649442c2d",
+  "amountTBNB": "0.00015"
+}

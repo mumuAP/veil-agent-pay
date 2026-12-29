@@ -33,8 +33,11 @@ import { app as s, metrics, outputs, type Task } from './workspace';
 import steps from './demo-script.json';
 import '@fontsource-variable/inter';
 import './style.css';
+import './guide.css';
+import { Modes, GasStrip, Sandbox } from './Guide';
+import { v2 } from './chain';
 
-const github = 'https://github.com/mumuAP/veil-agent-pay';
+const github = 'https://github.com/mumuAP/veil-agent-pay/tree/feat/v2-caps-sandbox';
 const scan = 'https://testnet.bscscan.com/';
 const q = new QueryClient({ defaultOptions: { queries: { retry: 1 } } });
 const captions = [
@@ -297,7 +300,16 @@ function Controls() {
               <WorkerSelect />
               <Act id="worker-cap" label="Set worker cap" fn={() => s.caps([{ w: s.worker, n: units(amount) }])} />
             </div>
-            <p>Both caps use the amount above. Limits apply to lifetime spending. Unset caps default to zero.</p>
+            {v2 && (
+              <div className="row wrap">
+                <Act id="max-task" label="Set max per task" fn={() => s.caps([{ w: -1, n: units(amount) }])} />
+                <Act id="daily-cap" label="Set daily cap" fn={() => s.caps([{ w: -2, n: units(amount) }])} />
+              </div>
+            )}
+            <p>
+              The amount above sets the selected cap. Budget and worker limits are cumulative and default to zero.{' '}
+              {v2 && 'Additional limits apply once set. Daily spending resets at midnight UTC.'}
+            </p>
           </>
         ) : i === 1 ? (
           <>
@@ -346,14 +358,14 @@ function Access() {
   const [metric, set] = useState(0);
   const [w, worker] = useState(2);
   return (
-    <section className="panel access">
+    <section className="panel access" id="access-panel">
       <div className="line">
         <h2>Who can see what?</h2>
         <ShieldCheck />
       </div>
       <div className="rules">
         {[
-          ['Worker', 'Own income and last payment'],
+          ['Worker', 'Own income and task receipts'],
           ['Boss', 'Worker earnings, payments, total and limits'],
           ['Owner', 'Total spending and limits'],
           ['Auditor', 'Total spending (differences can reveal one payment)'],
@@ -382,7 +394,7 @@ function Access() {
           </select>
           <select
             aria-label="Whose income"
-            disabled={[2, 3].includes(metric)}
+            disabled={![0, 1, 4].includes(metric)}
             value={w}
             onChange={(e) => worker(Number(e.target.value))}
           >
@@ -436,7 +448,7 @@ function Decrypt() {
               </option>
             ))}
           </select>
-          {![2, 3].includes(s.metric) && <WorkerSelect />}
+          {[0, 1, 4].includes(s.metric) && <WorkerSelect />}
           <Act id="decrypt" label="Decrypt" fn={() => s.decrypt(s.role, s.metric, s.worker)} />
         </div>
       </fieldset>
@@ -451,12 +463,48 @@ function Decrypt() {
   );
 }
 function Ledger() {
+  const [id, task] = useState(''),
+    [reviewer, setReviewer] = useState('');
   return (
     <section className="panel">
       <div className="line">
         <h2>Task history</h2>
         <small>{s.count} payments on chain</small>
       </div>
+      {v2 && (
+        <fieldset disabled={s.running || s.busy}>
+          <div className="row wrap">
+            <input
+              aria-label="Receipt task ID"
+              placeholder="Task ID"
+              inputMode="numeric"
+              value={id}
+              onChange={(e) => task(e.target.value.replace(/\D/g, ''))}
+            />
+            <Act id="receipt" label="Read receipt" disabled={!id} fn={() => s.openReceipt(id)} />
+            {s.role === 1 && (
+              <>
+                <input
+                  aria-label="Reviewer address"
+                  placeholder="Reviewer address"
+                  value={reviewer}
+                  onChange={(e) => setReviewer(e.target.value)}
+                />
+                <Act
+                  id="disclose"
+                  label="Grant permanent access"
+                  disabled={!id || !reviewer}
+                  fn={() => s.disclose(id, reviewer)}
+                />
+              </>
+            )}
+          </div>
+          <p>
+            V2 receipts show the actual amount and whether any tokens moved. Each grant persists for that task. Use a
+            separate reviewer without total access.
+          </p>
+        </fieldset>
+      )}
       <div className="ledger">
         <table>
           <thead>
@@ -527,7 +575,7 @@ function Dashboard() {
           <div className="navlinks">
             <span className="chain">
               <i className={s.online ? 'live' : ''} />
-              BNB Smart Chain Testnet
+              BNB Smart Chain Testnet · {v2 ? 'v2' : 'v1'}
             </span>
             {addr(contract)}
             <b className="git">{links(github, 'GitHub')}</b>
@@ -535,6 +583,11 @@ function Dashboard() {
         </div>
       </header>
       <main className="page">
+        <Modes />
+        <GasStrip />
+        <a href="#access-panel" className="read-link">
+          Try signed access checks · No gas ↓
+        </a>
         <div className="hero">
           <Mesh />
           <div className="heroText">
@@ -747,9 +800,10 @@ function Dashboard() {
                   <CopyButton a={s.a[i]} />
                 </span>
                 <strong>{s.balances[i] ?? '…'}</strong>
-                {i < 5 && Number(s.balances[i]) < [0.00005, 0.00054, 0.000005, 0.000005, 0.000008][i] && (
-                  <em>Low test gas</em>
-                )}
+                {i < 5 &&
+                  Number(s.balances[i]) < [0.00005, v2 ? 0.00088 : 0.00054, 0.000004, 0.000004, 0.000008][i] && (
+                    <em>Low test gas</em>
+                  )}
               </div>
             ))}
           </div>
@@ -784,7 +838,7 @@ function Dashboard() {
           {step && s.running && <div className="page subtitle">{step.caption}</div>}
           <div className="page">
             <strong>{s.running ? 'STEP ' + s.step + ' / 13' : 'IN PROGRESS'}</strong>
-            <span>{s.result || s.note}</span>
+            <span>{s.note.startsWith('Decryption delayed') ? s.note : s.result || s.note}</span>
             {s.latest?.hash && links(scan + 'tx/' + s.latest.hash, s.latest.status)}
             {s.paused && <button onClick={() => s.next()}>Next →</button>}
           </div>
@@ -804,22 +858,26 @@ declare global {
     };
   }
 }
-const mode = new URLSearchParams(location.search).get('demo');
-window.veilDemo = {
-  start: () => s.start(mode === 'step'),
-  next: () => s.next(),
-  state: () => s.state(),
-  verify: (hash) => s.verify(hash),
-  reset: () => s.reset(),
-};
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowRight' && s.paused) s.next();
-});
-createRoot(document.getElementById('root')!).render(
-  <QueryClientProvider client={q}>
-    <Dashboard />
-  </QueryClientProvider>,
-);
-void s.init().then(() => {
-  if (mode === 'auto' || mode === 'step') void window.veilDemo.start();
-});
+if (new URLSearchParams(location.search).get('mode') === 'sandbox') {
+  createRoot(document.getElementById('root')!).render(<Sandbox />);
+} else {
+  const mode = new URLSearchParams(location.search).get('demo');
+  window.veilDemo = {
+    start: () => s.start(mode === 'step'),
+    next: () => s.next(),
+    state: () => s.state(),
+    verify: (hash) => s.verify(hash),
+    reset: () => s.reset(),
+  };
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' && s.paused) s.next();
+  });
+  createRoot(document.getElementById('root')!).render(
+    <QueryClientProvider client={q}>
+      <Dashboard />
+    </QueryClientProvider>,
+  );
+  void s.init().then(() => {
+    if (mode === 'auto' || mode === 'step') void window.veilDemo.start();
+  });
+}

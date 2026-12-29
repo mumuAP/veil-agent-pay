@@ -23,6 +23,7 @@ export const contract = getAddress(meta.VeilAgentPay),
   token = getAddress(meta.token),
   underlying = getAddress(meta.underlying),
   abi = json as Abi;
+export const v2 = json.some((item) => 'name' in item && item.name === 'getReceipt');
 export const urls = ['https://bsc-testnet-rpc.publicnode.com', 'https://bsc-testnet-dataseed.bnbchain.org'];
 export const rpc = createPublicClient({
   chain,
@@ -53,7 +54,11 @@ export function message(e: unknown) {
   if (/insufficient funds|not enough funds/i.test(t))
     return 'Insufficient test gas. Check the active wallet and top up only on BSC testnet.';
   if (/user rejected|denied transaction/i.test(t)) return 'Signature cancelled.';
-  if (/timeout|failed to fetch|network error|HTTP request|timed out/i.test(t))
+  if (
+    /timeout|failed to fetch|network error|connection closed|connection reset|fetch failed|temporarily unavailable|unavailable ciphertext|not yet ready|too many requests|\b(429|502|503|504)\b|HTTP request|timed out/i.test(
+      t,
+    )
+  )
     return 'Network unavailable. Check the RPC and Zama relayer, then retry.';
   if (e instanceof Error && e.constructor === Error && e.message.length < 145 && !e.message.includes('0x'))
     return e.message;
@@ -149,15 +154,21 @@ export class Identity {
       { timeout: 300000 },
     );
   }
-  async open(i: number, h: Hex) {
+  onRetry: (message: string) => void = () => {};
+  async retryRead<T>(operation: () => Promise<T>): Promise<T> {
     for (let attempt = 0; ; attempt++) {
       try {
-        return await this.decryptOnce(i, h);
+        return await operation();
       } catch (e) {
-        if (attempt >= 2 || !message(e).startsWith('Network unavailable')) throw e;
-        await new Promise((resolve) => setTimeout(resolve, (attempt + 1) * 3500));
+        if (attempt >= 3 || !message(e).startsWith('Network unavailable')) throw e;
+        const seconds = 2 ** (attempt + 1);
+        this.onRetry('Decryption delayed · Retry ' + (attempt + 1) + ' of 3 in ' + seconds + 's · No new payment');
+        await new Promise((r) => setTimeout(r, seconds * 1000));
       }
     }
+  }
+  open(i: number, h: Hex) {
+    return this.retryRead(() => this.decryptOnce(i, h));
   }
   private async decryptOnce(i: number, h: Hex) {
     if (h === zeroHash) throw Error('No encrypted value yet. Process a payment or set a limit first.');

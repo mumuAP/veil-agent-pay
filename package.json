@@ -31,6 +31,7 @@
   "scripts": {
     "build:ts": "tsc --project tsconfig.json --noEmit",
     "clean": "rimraf ./artifacts ./cache ./coverage ./dist ./ignition/deployments ./*.tsbuildinfo",
+    "verify:live": "node scripts/verify-live.mjs",
     "compile": "hardhat build",
     "lint": "npm run lint:ts && npm run prettier:check",
     "lint:ts": "eslint .",

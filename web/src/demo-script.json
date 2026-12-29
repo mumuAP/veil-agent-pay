@@ -6,7 +6,7 @@
   { "title": "Build the team", "caption": "The owner registers one boss, three workers and an independent auditor." },
   {
     "title": "Encrypt the limits",
-    "caption": "The workspace budget and each worker’s limit are encrypted before they reach the contract."
+    "caption": "The owner encrypts the overall budget, worker limits, per-task maximum and UTC daily cap."
   },
   {
     "title": "Prepare the funds",
@@ -18,7 +18,7 @@
   },
   {
     "title": "Pay the agents",
-    "caption": "The boss encrypts each payment. The contract compares both limits without learning the amount."
+    "caption": "The boss encrypts each payment. The contract checks four limits and stores a private receipt for each task."
   },
   { "title": "Read my income", "caption": "Research decrypts its own cumulative income with a signed permit." },
   {

@@ -1,0 +1,16 @@
+{
+  "chainId": 97,
+  "blockNumber": 151224596,
+  "gasUsed": "2471953",
+  "feeTBNB": "0.0002471953",
+  "timestamp": "2026-12-29T02:49:02.000Z",
+  "network": "bscTestnet",
+  "VeilAgentPay": "0xaff68e98cf03b8d3fcc8d223f89ef009a5a90733",
+  "token": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+  "underlying": "0xF468c93b4F9c5Fc72698d0674B7C5c61ceD124DC",
+  "registry": "0x84c5B9669b1BA109D31096c64AFEF1473Ac4Db43",
+  "deployer": "0x7283827653b904fCee2B085a4bfcE1575D5780dd",
+  "deploymentTx": "0x0768457f4f1a8f49c37e4024f15a9c7ede8107544cdd8ee0358a227adc6fde81",
+  "compiler": "0.8.27",
+  "fhevmSolidity": "0.14.9"
+}

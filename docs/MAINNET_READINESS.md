@@ -15,6 +15,40 @@ The following chain 56 references come from that directory. The ACL, executor an
 - KMS verifier — `0x38956e8Cf7Fd93C1EC70740b14Ba81CB75cFa06F`
 - Protocol configuration — `0xe66Ce856Eb5206237b3F5e6bC33B76aeEE05D839`
 
+## What a payment costs
+
+The [v1 testnet smoke run](../deployed/smoketest-report.json) measured 1,106,428–1,253,478 gas per `payTask`. At an illustrative 0.1 gwei that is 0.0001106428–0.0001253478 tBNB. Posting, completion, registration, cap setup, shielding and token approval are separate transactions. Signed reads spend no transaction gas.
+
+V2 adds a per-task comparison, a daily overflow and cap check, encrypted daily accounting, two receipt handles and their access grants. The [v2 browser run](../deployed/v2-demo-runs.json) on 29 December 2026 used 10,333,985 gas in 24 transactions (0.00103541216 tBNB). The boss reused shielded tokens. Deployment and the separate owner top-up are excluded.
+
+| Phase                                                          |       Gas |
+| -------------------------------------------------------------- | --------: |
+| Team and auditor                                               |   459,465 |
+| Six encrypted limits, including 749,696 for the two new limits | 2,258,187 |
+| Operator approval                                              |    51,210 |
+| Four task posts                                                |   632,479 |
+| Four completions                                               |   122,728 |
+| Four payments                                                  | 6,809,916 |
+
+The same four positions in the [first v1 browser run](../deployed/frontend-demo-runs.json) provide a closer comparison than the smoke test. The observed increase includes any storage and proof differences between deployments.
+
+| Payment                |    v1 gas |    v2 gas | Change |
+| ---------------------- | --------: | --------: | -----: |
+| First Research         | 1,253,442 | 1,811,387 | +44.5% |
+| Summary                | 1,191,883 | 1,686,980 | +41.5% |
+| Translation            | 1,191,871 | 1,686,980 | +41.5% |
+| Over-limit Translation | 1,106,428 | 1,624,569 | +46.8% |
+
+The fee for a zero settlement still includes the encrypted computation and token call. Gas does not measure off-chain decryption latency or homomorphic complexity. Do not extrapolate these samples to mainnet pricing.
+
+## Access after rotation
+
+Changing a boss or clearing the aggregate auditor stops new grants to that role. It cannot retract old ciphertext permissions, downloaded plaintext or permanent task disclosures. A replacement boss can access current workspace state. Deactivating a worker prevents new assignments but leaves prior tasks and their receipt grants intact. For a narrow audit use a fresh reviewer address with no total access. Total readers can still infer a payment by comparing snapshots. On compromise stop signing, revoke token operator rights, reconcile pending tasks and move future work to a fresh workspace.
+
+## If the relayer is down
+
+The browser retries transient decryption failures up to three times after 2, 4 and 8 seconds. Access denials remain denials. Never resend a payment because a read timed out. Save its hash and task ID, check the public receipt and event, then retry a signed read of the task receipt after recovery. A successful transaction alone does not prove a positive transfer. If RPC reads stall or shared test gas runs low, use the explicitly labeled sandbox. It does not synchronize simulated state to the chain.
+
 ## Release gates
 
 - [ ] **Confirm availability.** Check the current official launch status, SDK chain support, relayer coverage, fees and contract versions. Independently match addresses and bytecode before approving a new deployment. This review used documentation only for chain 56.

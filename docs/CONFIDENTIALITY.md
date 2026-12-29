@@ -13,6 +13,8 @@ The public record includes transaction senders, workspace and agent addresses, r
 - **Requested payment** — the boss chooses the plaintext and submits an encrypted input. There is no public plaintext field or separate ledger getter for the requested amount.
 - **Cumulative worker income** — that worker and the paying boss.
 - **Last actual payment to a worker** — that worker and the paying boss.
+- **V2 task receipt** — the posting boss and assigned worker get the amount actually moved and the encrypted predicate `executed = amount != 0`. The original boss, while still current, can permanently share this pair with a nonzero reviewer using `discloseTask`. This grants neither other receipts nor totals. The reviewer address and task ID are public. Use a separate signer without aggregate access to avoid revealing adjacent payments.
+- **V2 daily spending, daily cap and per-task maximum** — owner and current boss. A zero daily handle indicates no settlement yet today.
 - **Workspace spending** — owner, current boss and the assigned auditor, if any.
 - **Workspace budget cap** — owner and the boss assigned when the cap is written. A new boss can also read the current budget.
 - **Individual worker cap** — owner and the boss assigned when that cap is written. The worker receives no cap grant.
@@ -26,11 +28,11 @@ These rules describe distinct signers. Anyone can reproduce all six [shared demo
 1. [The client](../web/src/chain.ts) selects a role-specific SDK instance and reads the relevant handle from the contract. A missing handle means there is no initialized value to request.
 2. The SDK obtains an EIP-712 signed authorization for user decryption. Signing happens in the local wallet. The relayer receives a signed request and handles, never the wallet's private key. Treat permits and local storage as sensitive.
 3. The [Zama Gateway](https://docs.zama.org/protocol/protocol/overview/gateway) checks synchronized access rights. The SDK processes the authorized response locally. A missing grant can produce `NotEntitledError`, shown as **Access denied**. A timeout is a separate failure.
-4. For a historical task the UI reads the last-payment handle at the payment block. This depends on historical RPC access and assumes no later payment to the same worker in that block overwrote the value.
+4. V2 reads the task receipt directly. For a historical v1 task the UI reads the last-payment handle at the payment block. This depends on historical RPC access and assumes no later payment to the same worker in that block overwrote the value.
 
 The contract calls `FHE.allowThis` to retain computational access, `FHE.allow` to grant readers access and `FHE.allowTransient` to pass the selected amount to the token for one transaction. The wrapper returns the amount actually moved. Separate arithmetic paths keep the income, last transfer and workspace total from accidentally sharing an access list when equal computations would yield the same handle.
 
-Replacing a boss grants the current total and budget to the replacement. It does not retroactively grant all worker earnings, last payments or worker caps. Reissue worker caps when necessary. A new auditor gets the current total. Removing the auditor stops grants on future totals.
+Replacing a boss grants the current total, budget, daily spending and v2 limits to the replacement. It does not retroactively grant all worker earnings, last payments or worker caps. Reissue worker caps when necessary. A new auditor gets the current total. Removing the auditor stops grants on future totals.
 
 ## Known behaviors
 
@@ -44,6 +46,6 @@ Replacing a boss grants the current total and budget to the replacement. It does
 2. **Metadata stays public.** Use opaque references in briefs, keep deliverables off chain and consider fixed settlement windows. Hiding payment frequency would require a different batching or padding design.
 3. **Totals leak through differences.** An owner, boss or auditor can isolate a payment between two readings. Consider disclosing only periodic aggregates over multiple workers in a future design.
 4. **Token balances have their own permissions.** Workers know their own balances. Public shielding and unshielding amounts can reveal patterns. Avoid one deposit or withdrawal per job.
-5. **Participants can infer a zero.** The payer knows the request and the worker can see unchanged earnings. A receipt alone does not distinguish zero. Keep exception handling private and reconcile the actual amount before accepting work as paid.
+5. **Participants can infer a zero.** The payer knows the request and the worker can see unchanged earnings. A public transaction receipt alone does not distinguish zero. Keep exception handling private and reconcile the actual amount before accepting work as paid.
 6. **No independent audit.** Only mock assets on testnet have been exercised. Review the wrapper, signer boundaries and grant lifecycle before handling value. See [production gates](MAINNET_READINESS.md).
-7. **The testnet relayer can disconnect.** The single-handle read path retries recognized network errors twice. Some batch operations use the SDK directly. Check receipts and retry the read separately to avoid duplicate work. See [recovery steps](DEMO.md#recover-a-confirmed-settlement).
+7. **The testnet relayer can disconnect.** The browser retries transient decryption errors up to three times for individual and batch reads. It does not retry denied access or resubmit payments. Check receipts and retry the read separately to avoid duplicate work. See [recovery steps](DEMO.md#recover-a-confirmed-settlement).

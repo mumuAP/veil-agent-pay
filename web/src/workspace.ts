@@ -12,6 +12,7 @@ import {
 } from 'viem';
 import {
   Identity,
+  v2,
   abi,
   contract,
   token,
@@ -55,8 +56,24 @@ const tokenAbi = parseAbi([
   'function confidentialBalanceOf(address) view returns (bytes32)',
   'function balanceOf(address) view returns (uint256)',
 ]);
-export const metrics = ['Income', 'Last payment', 'Total spent', 'Budget cap', 'Worker cap'] as const;
-const getters = ['getEarned', 'getLastPayment', 'getTotalSpent', 'getBudgetCap', 'getWorkerCap'];
+export const metrics = [
+  'Income',
+  'Last payment',
+  'Total spent',
+  'Budget cap',
+  'Worker cap',
+  ...(v2 ? ['Max per task', 'Daily cap', 'Spent today'] : []),
+] as const;
+const getters = [
+  'getEarned',
+  'getLastPayment',
+  'getTotalSpent',
+  'getBudgetCap',
+  'getWorkerCap',
+  'getMaxPerTask',
+  'getDailyCap',
+  'getDailySpent',
+];
 const needWorker = (metric: number) => [0, 1, 4].includes(metric);
 const deny = 'Access denied: you are not allowed to decrypt this value';
 export class Workspace {
@@ -138,6 +155,7 @@ export class Workspace {
   }
   async init() {
     const current = ++this.epoch;
+    this.id.onRetry = (text) => this.notify(text);
     this.online = false;
     this.tasks = [];
     this.count = '—';
@@ -278,7 +296,9 @@ export class Workspace {
     );
     for (const [index, { w }] of values.entries()) {
       const args = [enc.encryptedValues[index], enc.inputProof];
-      if (w) await this.send(0, 'setWorkerCap', [this.a[w], ...args], roles[w] + ' · Encrypted cap');
+      if (w === -1) await this.send(0, 'setMaxPerTask', args, 'Encrypted task maximum');
+      else if (w === -2) await this.send(0, 'setDailyCap', args, 'Encrypted daily cap');
+      else if (w) await this.send(0, 'setWorkerCap', [this.a[w], ...args], roles[w] + ' · Encrypted cap');
       else await this.send(0, 'setBudgetCap', args, 'Encrypted budget');
     }
   }
@@ -292,11 +312,11 @@ export class Workspace {
     const readMany = async (i: number, handles: Hex[]) => {
       const unique = [...new Set(handles.filter((h) => h !== zeroHash))];
       if (!unique.length) return handles.map(() => 0n);
-      const result = await (
-        await this.id.sdk(i)
-      ).decryption.decryptValues(
-        unique.map((encryptedValue) => ({ encryptedValue, contractAddress: contract })),
-        { timeout: 150000 },
+      const result = await this.id.retryRead(async () =>
+        (await this.id.sdk(i)).decryption.decryptValues(
+          unique.map((encryptedValue) => ({ encryptedValue, contractAddress: contract })),
+          { timeout: 150000 },
+        ),
       );
       return handles.map((h) => (h === zeroHash ? 0n : BigInt(String(result[h]))));
     };
@@ -305,6 +325,11 @@ export class Workspace {
     for (const [i, w] of list.entries()) {
       const prior = i ? earnings[i - 1] : limits[4];
       if (limits[i] < prior + (w ? 120n : 250n) * one) values.push({ w, n: prior + (w ? 1500n : 5000n) * one });
+    }
+    if (v2) {
+      const [single, daily, spent] = await readMany(0, await Promise.all([5, 6, 7].map((m) => this.handle(m, 0))));
+      if (single < 120n * one) values.push({ w: -1, n: 150n * one });
+      if (daily < spent + 250n * one) values.push({ w: -2, n: spent + 1500n * one });
     }
     await this.caps(values);
   }
@@ -338,7 +363,7 @@ export class Workspace {
       functionName: 'confidentialBalanceOf',
       args: [a],
     });
-    const balance = h === zeroHash ? 0n : await wrap.balanceOf(a);
+    const balance = h === zeroHash ? 0n : await this.id.retryRead(() => wrap.balanceOf(a));
     if (balance >= 250n * one) {
       this.notify('Existing shielded funds are sufficient');
       return;
@@ -435,6 +460,7 @@ export class Workspace {
     this.worker = w;
     this.metric = m;
     this.notify('Requesting a signed decryption permit for ' + roles[i] + '…');
+    if (t && v2) return this.openReceipt(t.id);
     const h = await this.handle(m, w, t?.block ? BigInt(t.block) : undefined);
     try {
       const val = await this.id.open(i, h);
@@ -453,6 +479,28 @@ export class Workspace {
       this.notify('Access denied · Zama ACL');
       if (this.running && !expectDeny) throw e;
     }
+  }
+  async openReceipt(id: string) {
+    const i = this.role;
+    const [amount, executed] = (await read('getReceipt', [BigInt(id)])) as readonly [Hex, Hex];
+    const out = await this.id.retryRead(async () =>
+      (await this.id.sdk(i)).decryption.decryptValues(
+        [amount, executed].map((encryptedValue) => ({ encryptedValue, contractAddress: contract })),
+        { timeout: 150000 },
+      ),
+    );
+    if (out[amount] === undefined || out[executed] === undefined) throw Error('Missing receipt');
+    this.result =
+      'Task #' + id + ' · ' + display(BigInt(String(out[amount]))) + ' cUSDC · executed = ' + String(out[executed]);
+    this.revealed[id] = this.result;
+    this.notify('Signed receipt read · ' + roles[i]);
+  }
+  async disclose(id: string, to: string) {
+    if (this.role !== 1 || !v2) throw Error('Select the v2 boss first.');
+    const reviewer = getAddress(to);
+    if (!window.confirm('Permanently grant ' + reviewer + ' access to the amount and outcome of task #' + id + '?'))
+      return;
+    await this.send(1, 'discloseTask', [BigInt(id), reviewer], 'Disclose task #' + id);
   }
   async over() {
     const w = 4;
@@ -534,7 +582,13 @@ export class Workspace {
   async checkGas() {
     const first = (await read('bossOf', [this.owner])) === zeroAddress;
     const price = await rpc.getGasPrice();
-    for (const [i, gas] of [first ? 2150000 : 0, first ? 6300000 : 5400000, 40000, 40000, 80000].entries()) {
+    for (const [i, gas] of [
+      first ? (v2 ? 3200000 : 2150000) : 0,
+      v2 ? (first ? 9700000 : 8800000) : first ? 6300000 : 5400000,
+      40000,
+      40000,
+      80000,
+    ].entries()) {
       if ((await rpc.getBalance({ address: this.a[i] })) < BigInt(gas) * price)
         throw Error(roles[i] + ' needs more test gas. Fund this role before starting.');
     }
