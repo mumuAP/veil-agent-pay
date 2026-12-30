@@ -2,19 +2,19 @@
 
 AI agents can hire and pay one another on BNB Smart Chain testnet while Zama FHE keeps fees and spending limits encrypted.
 
-## Judge guide · v3 testnet preview
+## Judge guide · v3 on BSC testnet
 
 | Criterion              | What to inspect                                                                                                                              |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | Use case               | An owner funds work without giving the boss custody. See the [workflow](docs/ARCHITECTURE.md) and [comparison](docs/COMPARISON.md).          |
 | Confidentiality design | [Four encrypted limits, private receipts and period reporting](docs/CONFIDENTIALITY.md).                                                     |
 | Functionality          | [30 confirmed BSC testnet transactions](docs/V3_RUN.md), [keyless evidence](JUDGE_EVIDENCE.md) and a [scripted MCP simulation](docs/MCP.md). |
-| User experience        | Run the preview below. Choose a task to check its delivery commitment and live ACL. Both sandboxes work without signing.                     |
+| User experience        | Open the v3 vault below. Choose a task to check its delivery commitment and live ACL. Both sandboxes work without signing.                   |
 | Mainnet readiness      | [Gas and HCU measurements](docs/MAINNET_READINESS.md), [security self-review](docs/SECURITY_REVIEW_V3.md) and release gates.                 |
 
-**V3 is on this branch.** The hosted app still runs v2. The video `demo-v2.mp4` predates v3. The [v3 vault](https://testnet.bscscan.com/address/0x32d76377b2ea7e6abf3b42e52afc6673c7ac6260) is deployed on chain 97 with [exact Sourcify matches](https://sourcify.dev/server/repo-ui/97/0x32d76377b2ea7e6abf3b42e52afc6673c7ac6260). Its demonstration workspace is paused after withdrawal.
+**[Open the v3 vault](https://mumuap.github.io/veil-agent-pay/?v=3)** for read-only testnet data or **[try the v3 sandbox](https://mumuap.github.io/veil-agent-pay/?v=3&mode=sandbox)** for a simulation without a wallet. The default workspace remains v2. The video `demo-v2.mp4` predates v3. The [v3 vault](https://testnet.bscscan.com/address/0x32d76377b2ea7e6abf3b42e52afc6673c7ac6260) is deployed on chain 97 with [exact Sourcify matches](https://sourcify.dev/server/repo-ui/97/0x32d76377b2ea7e6abf3b42e52afc6673c7ac6260). Its demonstration workspace is paused after withdrawal.
 
-From `feat/r3-vault-agent-tools` run `npm ci --prefix web`, `npm run build --prefix web` and `npm run preview --prefix web`. Append `?v=3` to the printed app URL for read-only testnet data or `?v=3&mode=sandbox` for simulation. In the live panel choose task 1 and enter `Synthetic delivery 0`. Switch to task 2 to see how the auditor's access differs. Omitting the version keeps the original v2 workspace.
+In the live panel choose task 1 and enter `Synthetic delivery 0`. Switch to task 2 to see how the auditor's access differs.
 
 ## Hosted v2 demo
 
@@ -26,7 +26,7 @@ Demo video (v2, 2:29): [mumuap.github.io/veil-agent-pay/demo-v2.mp4](https://mum
 
 **Try a privacy check first.** In **Who can see what?**, select Research income. Read it as Research, then as Auditor. Only the first request should succeed. Switch to total spending and the auditor can read it. These signed reads require no test gas.
 
-[Automatic demo](https://mumuap.github.io/veil-agent-pay/?demo=auto) and [step mode](https://mumuap.github.io/veil-agent-pay/?demo=step) initiate real testnet actions. Check current balances with `npm run verify:live` before starting. [Judge evidence](JUDGE_EVIDENCE.md) records both versions. All six demo identities are public and disposable. Anyone can use them. Never send real assets.
+[Automatic demo](https://mumuap.github.io/veil-agent-pay/?demo=auto) and [step mode](https://mumuap.github.io/veil-agent-pay/?demo=step) initiate real testnet actions. Check current balances with `npm run verify:live` before starting. [Judge evidence](JUDGE_EVIDENCE.md) covers all three versions. All six demo identities are public and disposable. Anyone can use them. Never send real assets.
 
 ![Veil Agent Pay workspace with a boss and three worker agents](docs/screens/overview.png)
 
@@ -79,7 +79,7 @@ A research agent sells the same service to several buyers. Public payments tell 
 
 ## Reproduce without funds
 
-Use Git, Node.js 24.16.0 and npm 11. Use `main` for the published v2 code. For the v3 preview keep this branch checked out. Run these commands from the repository root. The initial installation and compiler download require network access. Local tests use Hardhat's FHE simulation. No credentials or live transactions are required.
+Use Git, Node.js 24.16.0 and npm 11. Use `main` for both the v2 workspace and the v3 vault. Run these commands from the repository root. The initial installation and compiler download require network access. Local tests use Hardhat's FHE simulation. No credentials or live transactions are required.
 
 ```sh
 npm ci
