@@ -43,10 +43,11 @@ async function verify(client, url) {
   for (const [name, path] of [
     ['v1', 'deployed/bscTestnet.json'],
     ['v2', 'deployed/bscTestnet-v2.json'],
+    ['v3', 'deployed/bscTestnet-v3.json'],
   ]) {
     if (!existsSync(path)) continue;
     const d = json(path),
-      address = d.VeilAgentPay;
+      address = name === 'v3' ? d.VeilAgentVaultV3 : d.VeilAgentPay;
     const code = await client.getCode({ address, blockNumber });
     ensure(d.chainId === 97 && code && code !== '0x', name + ' bytecode missing');
     ensure(
@@ -155,7 +156,102 @@ async function verify(client, url) {
       }),
     );
   }
+  report.v3 = { status: 'pending deployment' };
+  if (report.contracts.v3) {
+    const { address } = report.contracts.v3,
+      meta = json('deployed/bscTestnet-v3.json');
+    const created = await client.getTransactionReceipt({ hash: meta.deploymentTx });
+    ensure(
+      created.status === 'success' && eq(created.contractAddress, address) && eq(created.from, meta.deployer),
+      'v3 deployment mismatch',
+    );
+    report.v3 = { status: 'pending demonstration', deploymentTx: meta.deploymentTx };
+    if (existsSync('deployed/v3-demo-runs.json')) report.v3 = await checkVault(client, address, meta);
+  }
   return report;
+}
+async function checkVault(client, address, meta) {
+  const run = json('deployed/v3-demo-runs.json'),
+    abi = json('abi/VeilAgentVaultV3.json');
+  ensure(run.chainId === 97 && eq(run.contract, address) && eq(run.owner, meta.deployer), 'v3 run mismatch');
+  const seen = new Set(),
+    transactions = [];
+  const { computeReceiptHCU } = await import('../node_modules/@fhevm/hardhat-plugin-v3/_esm/internal/hcu/hcu.js');
+  const executor = {
+    address: '0x24f6bBCd97E2FE90E43cb9C32B89A9828d8Ece08',
+    abi: json('node_modules/@fhevm/host-contracts-cleartext/abi/CleartextFHEVMExecutor.json'),
+  };
+  for (let i = 0; i < run.transactions.length; i += 4) {
+    const group = await Promise.all(
+      run.transactions.slice(i, i + 4).map(async (t) => {
+        const { step, hash } = t;
+        ensure(!seen.has(hash), 'duplicate receipt');
+        seen.add(hash);
+        const r = await client.getTransactionReceipt({ hash });
+        const target = ['mint', 'approve'].includes(step)
+          ? underlying
+          : ['wrap', 'authorize', 'revoke'].includes(step)
+            ? token
+            : address;
+        ensure(
+          r.status === 'success' &&
+            eq(r.to, target) &&
+            eq(r.from, meta.funding.accounts[t.role].address) &&
+            String(r.gasUsed) === t.gas &&
+            String(r.blockNumber) === t.block &&
+            formatEther(r.gasUsed * r.effectiveGasPrice) === t.feeTBNB,
+          'v3 receipt mismatch ' + step,
+        );
+        const result = { step, hash, gas: t.gas };
+        if (eq(target, address)) {
+          const events = parseEventLogs({ abi, logs: r.logs.filter((l) => eq(l.address, address)) });
+          const event = events[0];
+          ensure(event, 'missing v3 event');
+          result.event = event.eventName;
+          if (step.startsWith('pay-')) {
+            const id = BigInt(run.tasks[Number(step.slice(4))]);
+            ensure(
+              event.eventName === 'PaymentProcessed' && event.args.id === id && eq(event.args.owner, run.owner),
+              'v3 payment mismatch',
+            );
+            const handles = await client.readContract({ address, abi, functionName: 'getReceipt', args: [id] });
+            ensure(
+              handles.every((h) => BigInt(h) !== 0n),
+              'missing receipt handles',
+            );
+          }
+          if (step === 'disclose')
+            ensure(
+              event.eventName === 'TaskDisclosed' &&
+                event.args.id === BigInt(run.tasks[0]) &&
+                eq(event.args.reviewer, run.auditor),
+              'disclosure mismatch',
+            );
+          if (step === 'seal')
+            ensure(
+              event.eventName === 'Sealed' && event.args.count >= 3n && eq(event.args.auditor, run.auditor),
+              'seal mismatch',
+            );
+        }
+        const { globalHCU, maxHCUDepth } = computeReceiptHCU(executor, r);
+        if (globalHCU) Object.assign(result, { globalHCU, maxHCUDepth });
+        return result;
+      }),
+    );
+    transactions.push(...group);
+  }
+  for (const event of ['Deposited', 'PaymentProcessed', 'TaskDisclosed', 'Sealed', 'PausedSet', 'Withdrawn'])
+    ensure(
+      transactions.some((t) => t.event === event),
+      'missing event ' + event,
+    );
+  ensure(transactions.filter((t) => t.event === 'PaymentProcessed').length === 3, 'expected three payments');
+  return {
+    status: 'receipts verified',
+    deploymentTx: meta.deploymentTx,
+    source: 'deployed/v3-demo-runs.json',
+    transactions,
+  };
 }
 async function main() {
   let report;
@@ -173,6 +269,8 @@ async function main() {
   ensure(report, 'No RPC could validate all checks. Previous evidence preserved.');
   for (const entry of Object.values(report.contracts)) Object.assign(entry, await match(entry.address));
   console.table(report.contracts);
+  console.log('V3', report.v3.status);
+  if (report.v3.transactions) console.table(report.v3.transactions);
   console.table(report.registry);
   console.table(report.balances);
   console.table(report.task24);
@@ -181,7 +279,7 @@ async function main() {
   if (process.argv.includes('--write'))
     writeFileSync(
       'JUDGE_EVIDENCE.md',
-      '# BSC testnet evidence\n\nRead-only snapshot from `npm run verify:live -- --write`. The receipt proves processing. For private outcomes see the archived signed reads for [v1 task 24](deployed/frontend-demo-runs.json) and [v2 tasks 1 and 4](deployed/v2-demo-runs.json). This keyless check cannot repeat them.\n\n```json\n' +
+      '# BSC testnet evidence\n\nRead-only snapshot from `npm run verify:live -- --write`. The receipt proves processing. For private outcomes see the archived signed reads for [v1 task 24](deployed/frontend-demo-runs.json) and [v2 tasks 1 and 4](deployed/v2-demo-runs.json). V3 includes public events and executor HCU where available. See [the signed CLI results](deployed/v3-demo-runs.json) for private outcomes. This keyless check cannot repeat signed reads.\n\n```json\n' +
         JSON.stringify(report, null, 2) +
         '\n```\n',
     );

@@ -6,13 +6,14 @@
     "smoke": "tsx src/smoke.ts",
     "demo": "tsx src/demo.ts",
     "agents": "tsx src/agents.ts",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "demo:v3": "tsx src/demo-v3.ts"
   },
   "dependencies": {
+    "@types/node": "^24.0.0",
     "@zama-fhe/sdk": "3.9.2",
-    "viem": "2.55.19",
     "tsx": "^4.20.0",
     "typescript": "^6.0.3",
-    "@types/node": "^24.0.0"
+    "viem": "2.55.19"
   }
 }

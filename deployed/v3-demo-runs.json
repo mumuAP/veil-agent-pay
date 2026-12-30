@@ -1,0 +1,298 @@
+{
+  "chainId": 97,
+  "contract": "0x32d76377B2EA7e6abF3b42e52AfC6673c7AC6260",
+  "owner": "0x7283827653b904fCee2B085a4bfcE1575D5780dd",
+  "boss": "0xEB48dae729B548D3BA806a784d45526C28A0f1C8",
+  "workers": ["0xF426f964a2C3A11CdBBe7DbE3BEB859E3dF7A3ef", "0x152EA73CB66a5c14b9eE7D081534e6e8D7Ee5608"],
+  "auditor": "0x600254734cbbbF24e1Db861A57f2FD02cfFEA250",
+  "work": "synthetic deliverables, real BSC testnet transactions",
+  "tasks": ["1", "2", "3", "4"],
+  "transactions": [
+    {
+      "step": "mint",
+      "role": "deployer",
+      "hash": "0xd1f82d382512eba142609d6153a4bef60a4068cb6dd1859efbe2bef86a34f0d7",
+      "gas": "52575",
+      "feeTBNB": "0.0000052575",
+      "block": "151307139"
+    },
+    {
+      "step": "approve",
+      "role": "deployer",
+      "hash": "0x0b25ca8815041dee164da77962e001d391fe1ecc48fe0d07aecf62ce96bb32a8",
+      "gas": "46892",
+      "feeTBNB": "0.0000046892",
+      "block": "151307149"
+    },
+    {
+      "step": "wrap",
+      "role": "deployer",
+      "hash": "0x990c973047e2645d002087f9c03ba93979ec1f5bbc46d17cd0daf44a5f4fc1e2",
+      "gas": "374961",
+      "feeTBNB": "0.0000374961",
+      "block": "151307159"
+    },
+    {
+      "step": "authorize",
+      "role": "deployer",
+      "hash": "0xa289b6a96d62031f6f1b2c206d1ebb33d8721c0724fd4cc1c5d1220252aa36b9",
+      "gas": "51210",
+      "feeTBNB": "0.000005121",
+      "block": "151307169"
+    },
+    {
+      "step": "deposit",
+      "role": "deployer",
+      "hash": "0x11f5bac0886255e056fe1070e17bb54aa3bbf1721122aac917e761e0596f209e",
+      "gas": "814796",
+      "feeTBNB": "0.0000814796",
+      "block": "151307749"
+    },
+    {
+      "step": "revoke",
+      "role": "deployer",
+      "hash": "0x671c0f57a8b7ea37a7c43f819ae98025dd5d525b3c811207b511d31a6505be4b",
+      "gas": "29262",
+      "feeTBNB": "0.0000029262",
+      "block": "151307758"
+    },
+    {
+      "step": "delegate",
+      "role": "deployer",
+      "hash": "0x217a9d648d548c1a29390eac31f5ab9d4b3cc7fc213ace9c3ae8acf9d3438cd6",
+      "gas": "58472",
+      "feeTBNB": "0.0000058472",
+      "block": "151307770"
+    },
+    {
+      "step": "auditor",
+      "role": "deployer",
+      "hash": "0x62655d22ac6dd769d8d2644ee9dbdf274dd8c407ab2b1909d87e9ef73c6028e0",
+      "gas": "57976",
+      "feeTBNB": "0.0000057976",
+      "block": "151307784"
+    },
+    {
+      "step": "limit-0",
+      "role": "deployer",
+      "hash": "0xd13d781db6ad8342d380eeabf19a8f71e57e410b8615a83c5dda695c48fb2d5c",
+      "gas": "341994",
+      "feeTBNB": "0.0000341994",
+      "block": "151307809"
+    },
+    {
+      "step": "limit-1",
+      "role": "deployer",
+      "hash": "0x5365d3099a785f14ae34348ba47929e83e039ca1ad0250d73c974285e2d48cfe",
+      "gas": "342047",
+      "feeTBNB": "0.0000342047",
+      "block": "151307843"
+    },
+    {
+      "step": "limit-2",
+      "role": "deployer",
+      "hash": "0xb48eff3ae8b6d530f912cec58ef2b6594825728c63076b63b7197c09b17967d4",
+      "gas": "342076",
+      "feeTBNB": "0.0000342076",
+      "block": "151307881"
+    },
+    {
+      "step": "register-0",
+      "role": "deployer",
+      "hash": "0xf636833e468a099ad9d9576ddbc7b1c8239b08f7db871aa3985631d555405fc3",
+      "gas": "58525",
+      "feeTBNB": "0.0000058525",
+      "block": "151308459"
+    },
+    {
+      "step": "worker-cap-0",
+      "role": "deployer",
+      "hash": "0x6cb78d1c45ebd8093ad39d174466e299475febefa12e538910ee01ab0bf1b4f8",
+      "gas": "344453",
+      "feeTBNB": "0.0000344453",
+      "block": "151309460"
+    },
+    {
+      "step": "register-1",
+      "role": "deployer",
+      "hash": "0x054443d9279caa9ad44ef5a062f40479a6266bec4c32988559b54c95aee20349",
+      "gas": "58525",
+      "feeTBNB": "0.0000058525",
+      "block": "151309472"
+    },
+    {
+      "step": "worker-cap-1",
+      "role": "deployer",
+      "hash": "0x3a2bcc7de45f76986f7da9a1e032a18d1d3f42aed822119142165513d362ef01",
+      "gas": "344441",
+      "feeTBNB": "0.0000344441",
+      "block": "151309495"
+    },
+    {
+      "step": "post-0",
+      "role": "boss",
+      "hash": "0xa22452cab595cfcffca80e3e309288f5e06a57769a709f50256a34d24b10b358",
+      "gas": "169309",
+      "feeTBNB": "0.0000169309",
+      "block": "151309512"
+    },
+    {
+      "step": "complete-0",
+      "role": "worker-research",
+      "hash": "0x80f27bd29e51af0a66ec22396b23ad059a7530aed7e8c42080b28d42f13e555a",
+      "gas": "62441",
+      "feeTBNB": "0.0000062441",
+      "block": "151309520"
+    },
+    {
+      "step": "pay-0",
+      "role": "boss",
+      "hash": "0x2673add4e2e9c9432695ec09499f45d19474d839049e3d582470f5214dbb788a",
+      "gas": "1954026",
+      "feeTBNB": "0.0001954026",
+      "block": "151309557"
+    },
+    {
+      "step": "post-1",
+      "role": "boss",
+      "hash": "0x671436c73048360fc5e9e089a8b5f5a945dfcb34d8c730fe431b9b78a1587eee",
+      "gas": "152209",
+      "feeTBNB": "0.0000152209",
+      "block": "151309566"
+    },
+    {
+      "step": "complete-1",
+      "role": "worker-summary",
+      "hash": "0x8c4d2bcba98120530890b51a8189be052cb194dbe82fef2e9279d237e291e7a7",
+      "gas": "62432",
+      "feeTBNB": "0.0000062432",
+      "block": "151309585"
+    },
+    {
+      "step": "pay-1",
+      "role": "boss",
+      "hash": "0x22b5c1e6ed26d9cfb113f6b13f0c6bea535f35de1faaa77ed57d46c14a30c03d",
+      "gas": "1749640",
+      "feeTBNB": "0.000174964",
+      "block": "151309611"
+    },
+    {
+      "step": "post-2",
+      "role": "boss",
+      "hash": "0xcc73eb2c8afa9ef828fb02e4116856e52d94844ffd5cbe0267ffcfbbc1bb4f40",
+      "gas": "152209",
+      "feeTBNB": "0.0000152209",
+      "block": "151309625"
+    },
+    {
+      "step": "complete-2",
+      "role": "worker-research",
+      "hash": "0x6a71ccf4096e77c93255e80187337c9f9bbfdc247b2c399c69480f3302f274a3",
+      "gas": "62441",
+      "feeTBNB": "0.0000062441",
+      "block": "151309638"
+    },
+    {
+      "step": "pay-2",
+      "role": "boss",
+      "hash": "0x3647933b218ace2eecd9e092736b05b0a7b29a241556bba05ed14ac4251dd861",
+      "gas": "1686589",
+      "feeTBNB": "0.0001686589",
+      "block": "151309673"
+    },
+    {
+      "step": "post-3",
+      "role": "boss",
+      "hash": "0x9177ff574412e8f8f759440b494ef838dccd76f37f3939e1ad5acb5db66f50c8",
+      "gas": "152209",
+      "feeTBNB": "0.0000152209",
+      "block": "151309685"
+    },
+    {
+      "step": "complete-3",
+      "role": "worker-research",
+      "hash": "0x33b3068a7b7791c1497a500745871e6638c91739331f7de8e1a673101a3e00b7",
+      "gas": "62441",
+      "feeTBNB": "0.0000062441",
+      "block": "151309695"
+    },
+    {
+      "step": "disclose",
+      "role": "boss",
+      "hash": "0xf91d0813b26fb1ce0f270ed20c4f6ba8cf6b56cb55a8c3dbbcf89e9eb778b86d",
+      "gas": "122370",
+      "feeTBNB": "0.000012237",
+      "block": "151309704"
+    },
+    {
+      "step": "seal",
+      "role": "deployer",
+      "hash": "0xf5acc615c29d484a93645e20d94485b28b7d0cfc7117f256a020983da6b472bf",
+      "gas": "303201",
+      "feeTBNB": "0.0000303201",
+      "block": "151309714"
+    },
+    {
+      "step": "pause",
+      "role": "deployer",
+      "hash": "0xd3769e5935f98de6ce278e2c61474647b950a377cccb7d33686ab7d64bc63334",
+      "gas": "40464",
+      "feeTBNB": "0.0000040464",
+      "block": "151309728"
+    },
+    {
+      "step": "withdraw",
+      "role": "deployer",
+      "hash": "0x978f9898f88c7a71edff1d5334a1ad8b5fd417c75717bd0e80e33df7d148b99f",
+      "gas": "722297",
+      "feeTBNB": "0.0000722297",
+      "block": "151309754"
+    }
+  ],
+  "pausedPayment": "eth_call simulation: Paused()",
+  "reads": {
+    "units": "six-decimal base units",
+    "disclosedReceiptAndSnapshot": ["100000000", "true", "180000000"],
+    "overLimitReceipt": ["0", "false"],
+    "finalBalanceAndSpend": ["0", "180000000"]
+  },
+  "pre": {
+    "gasPrice": "100000000",
+    "accounts": {
+      "deployer": {
+        "address": "0x7283827653b904fCee2B085a4bfcE1575D5780dd",
+        "gas": "10500000",
+        "balance": "0.0066963337",
+        "needed": "0.001575",
+        "shortfall": "0"
+      },
+      "boss": {
+        "address": "0xEB48dae729B548D3BA806a784d45526C28A0f1C8",
+        "gas": "10100000",
+        "balance": "0.0033529605",
+        "needed": "0.001515",
+        "shortfall": "0"
+      },
+      "worker-research": {
+        "address": "0xF426f964a2C3A11CdBBe7DbE3BEB859E3dF7A3ef",
+        "gas": "300000",
+        "balance": "0.000190802",
+        "needed": "0.000045",
+        "shortfall": "0"
+      },
+      "worker-summary": {
+        "address": "0x152EA73CB66a5c14b9eE7D081534e6e8D7Ee5608",
+        "gas": "300000",
+        "balance": "0.000190802",
+        "needed": "0.000045",
+        "shortfall": "0"
+      }
+    }
+  },
+  "after": {
+    "deployer": "0.0065149956",
+    "boss": "0.0027391044",
+    "worker-research": "0.0001720697",
+    "worker-summary": "0.0001845588"
+  }
+}

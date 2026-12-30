@@ -1,0 +1,46 @@
+{
+  "chainId": 97,
+  "VeilAgentVaultV3": "0x32d76377b2ea7e6abf3b42e52afc6673c7ac6260",
+  "token": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+  "underlying": "0xF468c93b4F9c5Fc72698d0674B7C5c61ceD124DC",
+  "registry": "0x84c5B9669b1BA109D31096c64AFEF1473Ac4Db43",
+  "deployer": "0x7283827653b904fCee2B085a4bfcE1575D5780dd",
+  "deploymentTx": "0x8dde0925ff58509c0d2090348f34e2ef903fb473d84699f82dc444791cf806c8",
+  "blockNumber": 151306953,
+  "gasUsed": "2817382",
+  "feeTBNB": "0.0002817382",
+  "timestamp": "2026-12-29T13:08:10.000Z",
+  "funding": {
+    "gasPrice": "100000000",
+    "accounts": {
+      "deployer": {
+        "address": "0x7283827653b904fCee2B085a4bfcE1575D5780dd",
+        "gas": "13340909",
+        "balance": "0.0072351505",
+        "needed": "0.00200113635",
+        "shortfall": "0"
+      },
+      "boss": {
+        "address": "0xEB48dae729B548D3BA806a784d45526C28A0f1C8",
+        "gas": "10100000",
+        "balance": "0.0033529605",
+        "needed": "0.001515",
+        "shortfall": "0"
+      },
+      "worker-research": {
+        "address": "0xF426f964a2C3A11CdBBe7DbE3BEB859E3dF7A3ef",
+        "gas": "300000",
+        "balance": "0.000190802",
+        "needed": "0.000045",
+        "shortfall": "0"
+      },
+      "worker-summary": {
+        "address": "0x152EA73CB66a5c14b9eE7D081534e6e8D7Ee5608",
+        "gas": "300000",
+        "balance": "0.000190802",
+        "needed": "0.000045",
+        "shortfall": "0"
+      }
+    }
+  }
+}
