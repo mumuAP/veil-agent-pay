@@ -9,7 +9,9 @@
     "check": "tsc --noEmit",
     "demo:v3": "tsx src/demo-v3.ts",
     "mcp": "tsx src/mcp.ts",
-    "test:mcp": "tsx src/scripted-mcp.ts"
+    "test:mcp": "tsx src/scripted-mcp.ts",
+    "export:receipt": "tsx src/export-receipt.ts",
+    "test:export": "tsx --test src/statement-test.ts"
   },
   "dependencies": {
     "@types/node": "^24.0.0",

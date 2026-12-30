@@ -28,3 +28,15 @@ The server allows 20 calls per session. Use a unique write ID of 1–64 letters,
 ## Reproduce the simulation
 
 Run `npm run test:mcp --prefix tools` to exercise discovery, role separation, default read-only access, an entire synthetic task, idempotency, output filtering, timeout handling and the quota. This [scripted MCP client](../tools/src/scripted-mcp.ts) uses isolated stdio processes, a simulated task store and no language model or chain transactions. See the [sanitized transcript](scripted-mcp.json). The separate [testnet run](V3_RUN.md) used the private CLI driver.
+
+## Private statement export
+
+A local payer or the assigned CLI worker can export a v3 receipt without granting an agent an export tool. Run this from the repository root for the warning and a dry run.
+
+```sh
+npm run export:receipt --prefix tools -- --role=worker-research --task=1
+```
+
+The JSON contains **plaintext**, including the amount, worker, task ID, transaction hash and delivery commitment. Only append `--confirm-plaintext` if you intend to sign a private read and save those data locally. Keep the ignored `work/statements` directory private. Never upload its contents. The command creates a new file and does not print decrypted amounts.
+
+The archived v3 run provides default payment hashes. For another payment use `--hash=0x…` with its full transaction hash. The exporter checks network, contract, task and payment event before the SDK requests a signed decryption. It cannot access other workspaces. The read has no gas cost. Use `npm run test:export --prefix tools` for offline checks with synthetic data.

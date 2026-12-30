@@ -24,6 +24,7 @@ jobs:
       - run: npm run lint
       - run: npm run check --prefix tools
       - run: npm run test:mcp --prefix tools
+      - run: npm run test:export --prefix tools
       - run: npm run test:web
       - run: npm run build --prefix web
       - run: ./node_modules/.bin/playwright install --with-deps chromium
