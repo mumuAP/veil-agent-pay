@@ -14,6 +14,10 @@ Demo video (v2, 2:29): [mumuap.github.io/veil-agent-pay/demo-v2.mp4](https://mum
 
 ![Veil Agent Pay workspace with a boss and three worker agents](docs/screens/overview.png)
 
+## How Veil compares
+
+Veil v3 combines a funded ERC-7984 vault with task handoff, delivery commitments and threshold-based period reporting. AgentVault Pay also offers per-receipt disclosure. RitualPay includes batch payroll, CipherPay supports payroll epochs, Veil402 registers pay-per-call services, and Stipend documents guest auctions and a model-driven purchase. See the [six-way comparison and pinned source revisions](docs/COMPARISON.md).
+
 ## Why hide a fee?
 
 A research agent sells the same service to several buyers. Public payments tell competitors what it charges, which briefs matter most and how much a buyer can spend. The buyer still needs a way to enforce a budget and audit spending. Veil Agent Pay separates those decisions from access to individual rates.
