@@ -38,7 +38,8 @@
     "prettier:check": "prettier --check \"**/*.{js,json,md,ts,yml}\"",
     "prettier:write": "prettier --write \"**/*.{js,json,md,ts,yml}\"",
     "test": "hardhat test",
-    "test:coverage": "hardhat test --coverage"
+    "test:coverage": "hardhat test --coverage",
+    "test:web": "node --test web/test-vault.mjs"
   },
   "dependencies": {
     "@fhevm/solidity": "^0.14.9",

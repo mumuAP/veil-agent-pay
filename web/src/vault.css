@@ -1,0 +1,116 @@
+.vault .page {
+  max-width: 1080px;
+  padding: 16px 12px 60px;
+}
+.vault .simhero {
+  padding: 34px;
+}
+.vault .simhero a {
+  color: #85ffce;
+}
+.vault .simhero h1 {
+  font-size: clamp(28px, 4vw, 44px);
+}
+.vault .panel {
+  min-width: 0;
+  margin: 16px 0 0;
+  overflow: hidden;
+}
+.vault .panel p {
+  color: #456460;
+  line-height: 1.6;
+}
+.vault label {
+  display: block;
+  font-weight: 650;
+  margin: 18px 0;
+}
+.vault input {
+  width: 100%;
+  padding: 10px;
+  accent-color: #007553;
+}
+.vault input[type='range'] {
+  padding: 0;
+  margin-top: 10px;
+}
+.vbar {
+  margin-top: 16px;
+}
+.vstats,
+.vsplit {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.vstats {
+  margin-top: 16px;
+}
+.vsplit {
+  grid-template-columns: 1fr 1fr;
+}
+.vstat {
+  background: #dcf6ed;
+  border: 1px solid #c6e7dc;
+  border-radius: 14px;
+  padding: 18px;
+}
+.vstat strong {
+  display: block;
+  margin-top: 9px;
+  font-size: 21px;
+  font-variant-numeric: tabular-nums;
+}
+.vault code {
+  display: block;
+  overflow-wrap: anywhere;
+  padding: 10px;
+  margin: 8px 0 15px;
+  background: #eff6f4;
+  border-radius: 8px;
+  white-space: normal;
+}
+.vault .yes {
+  color: #087052;
+  font-weight: 700;
+}
+.vault .no {
+  color: #944800;
+}
+.vtable {
+  overflow: auto;
+}
+.vtable table {
+  width: 100%;
+  min-width: 610px;
+}
+.vtable th,
+.vtable td {
+  text-align: left;
+  padding: 12px 6px;
+}
+@media (max-width: 710px) {
+  .vault .simhero {
+    padding: 22px;
+  }
+  .vstats,
+  .vsplit {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .vstat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    padding: 14px;
+  }
+  .vstat strong {
+    font-size: 15px;
+    margin: 0;
+  }
+  .vault .vbar {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}

@@ -36,6 +36,7 @@ import './style.css';
 import './guide.css';
 import { Modes, GasStrip, Sandbox } from './Guide';
 import { v2 } from './chain';
+import { Vault } from './Vault';
 
 const github = 'https://github.com/mumuAP/veil-agent-pay/tree/main';
 const scan = 'https://testnet.bscscan.com/';
@@ -584,6 +585,9 @@ function Dashboard() {
       </header>
       <main className="page">
         <Modes />
+        <a className="read-link" href="?v=3">
+          Open v3 vault →
+        </a>
         <GasStrip />
         <a href="#access-panel" className="read-link">
           Try signed access checks · No gas ↓
@@ -858,7 +862,9 @@ declare global {
     };
   }
 }
-if (new URLSearchParams(location.search).get('mode') === 'sandbox') {
+if (new URLSearchParams(location.search).get('v') === '3') {
+  createRoot(document.getElementById('root')!).render(<Vault />);
+} else if (new URLSearchParams(location.search).get('mode') === 'sandbox') {
   createRoot(document.getElementById('root')!).render(<Sandbox />);
 } else {
   const mode = new URLSearchParams(location.search).get('demo');

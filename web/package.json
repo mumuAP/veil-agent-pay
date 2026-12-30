@@ -6,24 +6,25 @@
   "scripts": {
     "build": "tsc --noEmit && vite build",
     "dev": "vite",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "e2e": "node e2e.mjs"
   },
   "dependencies": {
-    "@zama-fhe/sdk": "3.9.2",
+    "@fontsource-variable/inter": "latest",
+    "@tanstack/react-query": "^5",
     "@zama-fhe/react-sdk": "3.9.2",
+    "@zama-fhe/sdk": "3.9.2",
+    "lucide-react": "latest",
     "react": "^19",
     "react-dom": "^19",
-    "viem": "2.55.19",
-    "lucide-react": "latest",
-    "@tanstack/react-query": "^5",
-    "@fontsource-variable/inter": "latest"
+    "viem": "2.55.19"
   },
   "devDependencies": {
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "vite": "^8",
     "@vitejs/plugin-react": "^6",
+    "playwright": "latest",
     "typescript": "^6",
-    "playwright": "latest"
+    "vite": "^8"
   }
 }
