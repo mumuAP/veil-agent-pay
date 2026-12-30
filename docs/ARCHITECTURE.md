@@ -10,6 +10,21 @@ Settlement checks the assigned boss, worker and public task state, computes all 
 
 The [CLI](../tools/src/demo-v3.ts) ran the live workflow. The [MCP adapter](MCP.md) exposes a smaller role-specific surface. The v3 browser page reads the recorded workspace, commitments and ACL at a single block per refresh. A pure [simulation](../web/src/vault-model.ts) replays the same [fixture](../web/src/v3-scenario.json) as the Solidity tests, without chain calls.
 
+## V3 measured gas and HCU
+
+Measured on BSC testnet on 29 December 2026. [Deployment](../deployed/bscTestnet-v3.json) used 2,817,382 gas, and the [30-transaction run](V3_RUN.md) used 10,772,483 gas. Gas comes from chain 97 receipts; HCU is reconstructed from executor events with the pinned Hardhat FHE plugin's price table. Depth is the largest weighted dependency path within that transaction. Neither HCU column measures latency. See [mainnet readiness](MAINNET_READINESS.md) and [judge evidence](../JUDGE_EVIDENCE.md).
+
+| Operation               |     Gas |     HCU | HCU depth |
+| ----------------------- | ------: | ------: | --------: |
+| Deposit                 |  814796 | 1151192 |    772032 |
+| First payment           | 1954026 | 3799384 |    971032 |
+| Second payment          | 1749640 | 3799160 |    971000 |
+| Over-limit zero payment | 1686589 | 3799064 |    971000 |
+| Seal                    |  303201 |  133000 |    133000 |
+| Withdraw                |  722297 |  986064 |    607000 |
+
+v3 supports single-task settlement only; there is no demonstrated HCU safety margin for three transfers in one call.
+
 ## V2 browser architecture
 
 The browser holds the role signers. A wallet signs each write and the browser submits it to BSC testnet through viem. The Zama SDK uses its web transport for encryption and permitted decryption. The relayer does not pay workers. The boss's own wrapped-token balance funds each transfer.

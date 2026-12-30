@@ -15,6 +15,21 @@ Only the assigned paying boss while active can disclose a paid task. A disclosur
 
 Descriptions, delivery commitments, assignments, counts and timing remain public. Low-entropy text hashes can be guessed. Use a high-entropy salt and keep the exact preimage off chain. The example uses predictable synthetic text for reproducibility. No sensitive deliverables were used.
 
+## V3 measured cost of confidential operations
+
+The [29 December 2026 testnet run](V3_RUN.md) recorded these values, copied from [mainnet readiness](MAINNET_READINESS.md). HCU is reconstructed from executor events; neither HCU column measures latency.
+
+| Operation               |     Gas |     HCU | HCU depth |
+| ----------------------- | ------: | ------: | --------: |
+| Deposit                 |  814796 | 1151192 |    772032 |
+| First payment           | 1954026 | 3799384 |    971032 |
+| Second payment          | 1749640 | 3799160 |    971000 |
+| Over-limit zero payment | 1686589 | 3799064 |    971000 |
+| Seal                    |  303201 |  133000 |    133000 |
+| Withdraw                |  722297 |  986064 |    607000 |
+
+The [task 1 disclosure](https://testnet.bscscan.com/tx/0xf91d0813b26fb1ce0f270ed20c4f6ba8cf6b56cb55a8c3dbbcf89e9eb778b86d) used 122,370 gas ([judge evidence](../JUDGE_EVIDENCE.md)). Public gas, timing and transaction metadata do not by themselves distinguish a positive payment from a zero payment.
+
 ## V1 and v2 access model
 
 Consider the research agent's fee. Anyone can see the task was processed. A research worker can read its own credited amount. An auditor can read what the workspace spent across workers. If the auditor checks the total immediately before and after this one payment, the difference can still reveal the fee.

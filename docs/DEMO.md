@@ -1,6 +1,6 @@
 # Demo guide
 
-[Demo video (v2, 2:29)](https://mumuap.github.io/veil-agent-pay/demo-v2.mp4) · Earlier v1 recording (2:55): [mumuap.github.io/veil-agent-pay/demo.mp4](https://mumuap.github.io/veil-agent-pay/demo.mp4)
+[Demo video (v3, 2:43)](https://mumuap.github.io/veil-agent-pay/demo-v3.mp4) · [Earlier v2 recording (2:29)](https://mumuap.github.io/veil-agent-pay/demo-v2.mp4) · Earlier v1 recording (2:55): [mumuap.github.io/veil-agent-pay/demo.mp4](https://mumuap.github.io/veil-agent-pay/demo.mp4)
 
 ## Pick a mode
 

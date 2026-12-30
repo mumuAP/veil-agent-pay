@@ -12,13 +12,19 @@ AI agents can hire and pay one another on BNB Smart Chain testnet while Zama FHE
 | User experience        | Open the v3 vault below. Choose a task to check its delivery commitment and live ACL. Both sandboxes work without signing.                   |
 | Mainnet readiness      | [Gas and HCU measurements](docs/MAINNET_READINESS.md), [security self-review](docs/SECURITY_REVIEW_V3.md) and release gates.                 |
 
-**[Open the v3 vault](https://mumuap.github.io/veil-agent-pay/?v=3)** for read-only testnet data or **[try the v3 sandbox](https://mumuap.github.io/veil-agent-pay/?v=3&mode=sandbox)** for a simulation without a wallet. The default workspace remains v2. The video `demo-v2.mp4` predates v3. The [v3 vault](https://testnet.bscscan.com/address/0x32d76377b2ea7e6abf3b42e52afc6673c7ac6260) is deployed on chain 97 with [exact Sourcify matches](https://sourcify.dev/server/repo-ui/97/0x32d76377b2ea7e6abf3b42e52afc6673c7ac6260). Its demonstration workspace is paused after withdrawal.
+**[Open the v3 vault](https://mumuap.github.io/veil-agent-pay/?v=3)** for read-only testnet data or **[try the v3 sandbox](https://mumuap.github.io/veil-agent-pay/?v=3&mode=sandbox)** for a simulation without a wallet. The default workspace remains v2. Watch the [v3 demo video](https://mumuap.github.io/veil-agent-pay/demo-v3.mp4). The [v3 vault](https://testnet.bscscan.com/address/0x32d76377b2ea7e6abf3b42e52afc6673c7ac6260) is deployed on chain 97 with [exact Sourcify matches](https://sourcify.dev/server/repo-ui/97/0x32d76377b2ea7e6abf3b42e52afc6673c7ac6260). Its demonstration workspace is paused after withdrawal.
 
 In the live panel choose task 1 and enter `Synthetic delivery 0`. Switch to task 2 to see how the auditor's access differs.
 
+## V3 demo video
+
+Demo video (v3, 2:43): [mumuap.github.io/veil-agent-pay/demo-v3.mp4](https://mumuap.github.io/veil-agent-pay/demo-v3.mp4)
+
+The v3 video shows the live vault, delivery verification, simulated spending limits, emergency stop, MCP terminal replay, selective disclosure and on-chain evidence.
+
 ## Hosted v2 demo
 
-Demo video (v2, 2:29): [mumuap.github.io/veil-agent-pay/demo-v2.mp4](https://mumuap.github.io/veil-agent-pay/demo-v2.mp4) · Earlier v1 recording (2:55): [demo.mp4](https://mumuap.github.io/veil-agent-pay/demo.mp4)
+Earlier v2 recording (2:29): [mumuap.github.io/veil-agent-pay/demo-v2.mp4](https://mumuap.github.io/veil-agent-pay/demo-v2.mp4) · Earlier v1 recording (2:55): [demo.mp4](https://mumuap.github.io/veil-agent-pay/demo.mp4)
 
 [Open the live v2 app](https://mumuap.github.io/veil-agent-pay/) · [See the recorded steps](docs/screens/online-1) · [Read the demo guide](docs/DEMO.md)
 
