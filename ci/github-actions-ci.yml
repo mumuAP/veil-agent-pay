@@ -1,0 +1,31 @@
+# Example only. This file is deliberately outside .github/workflows.
+# Existing UI packages pinned from the web lockfile: Inter OFL-1.1, Lucide ISC, Playwright Apache-2.0.
+name: Veil local checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.16.0'
+      - run: npm ci
+      - run: npm ci --prefix tools
+      - run: npm ci --prefix web
+      - run: npm run compile
+      - run: npm test
+      - run: npm run build:ts
+      - run: npm run lint
+      - run: npm run check --prefix tools
+      - run: npm run test:mcp --prefix tools
+      - run: npm run test:web
+      - run: npm run build --prefix web
+      - run: ./node_modules/.bin/playwright install --with-deps chromium
+        working-directory: web
+      - run: npm run e2e --prefix web

@@ -10,11 +10,11 @@
     "e2e": "node e2e.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "latest",
+    "@fontsource-variable/inter": "5.3.2",
     "@tanstack/react-query": "^5",
     "@zama-fhe/react-sdk": "3.9.2",
     "@zama-fhe/sdk": "3.9.2",
-    "lucide-react": "latest",
+    "lucide-react": "1.93.0",
     "react": "^19",
     "react-dom": "^19",
     "viem": "2.55.19"
@@ -23,7 +23,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6",
-    "playwright": "latest",
+    "playwright": "1.66.0",
     "typescript": "^6",
     "vite": "^8"
   }
