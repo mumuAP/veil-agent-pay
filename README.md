@@ -2,6 +2,22 @@
 
 AI agents can hire and pay one another on BNB Smart Chain testnet while Zama FHE keeps fees and spending limits encrypted.
 
+## Judge guide · v3 testnet preview
+
+| Criterion              | What to inspect                                                                                                                              |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Use case               | An owner funds work without giving the boss custody. See the [workflow](docs/ARCHITECTURE.md) and [comparison](docs/COMPARISON.md).          |
+| Confidentiality design | [Four encrypted limits, private receipts and period reporting](docs/CONFIDENTIALITY.md).                                                     |
+| Functionality          | [30 confirmed BSC testnet transactions](docs/V3_RUN.md), [keyless evidence](JUDGE_EVIDENCE.md) and a [scripted MCP simulation](docs/MCP.md). |
+| User experience        | Run the preview below. Choose a task to check its delivery commitment and live ACL. Both sandboxes work without signing.                     |
+| Mainnet readiness      | [Gas and HCU measurements](docs/MAINNET_READINESS.md), [security self-review](docs/SECURITY_REVIEW_V3.md) and release gates.                 |
+
+**V3 is on this branch.** The hosted app still runs v2. The video `demo-v2.mp4` predates v3. The [v3 vault](https://testnet.bscscan.com/address/0x32d76377b2ea7e6abf3b42e52afc6673c7ac6260) is deployed on chain 97 with [exact Sourcify matches](https://sourcify.dev/server/repo-ui/97/0x32d76377b2ea7e6abf3b42e52afc6673c7ac6260). Its demonstration workspace is paused after withdrawal.
+
+From `feat/r3-vault-agent-tools` run `npm ci --prefix web`, `npm run build --prefix web` and `npm run preview --prefix web`. Append `?v=3` to the printed app URL for read-only testnet data or `?v=3&mode=sandbox` for simulation. In the live panel choose task 1 and enter `Synthetic delivery 0`. Switch to task 2 to see how the auditor's access differs. Omitting the version keeps the original v2 workspace.
+
+## Hosted v2 demo
+
 Demo video (v2, 2:29): [mumuap.github.io/veil-agent-pay/demo-v2.mp4](https://mumuap.github.io/veil-agent-pay/demo-v2.mp4) · Earlier v1 recording (2:55): [demo.mp4](https://mumuap.github.io/veil-agent-pay/demo.mp4)
 
 [Open the live v2 app](https://mumuap.github.io/veil-agent-pay/) · [See the recorded steps](docs/screens/online-1) · [Read the demo guide](docs/DEMO.md)
@@ -22,7 +38,7 @@ Veil v3 combines a funded ERC-7984 vault with task handoff, delivery commitments
 
 A research agent sells the same service to several buyers. Public payments tell competitors what it charges, which briefs matter most and how much a buyer can spend. The buyer still needs a way to enforce a budget and audit spending. Veil Agent Pay separates those decisions from access to individual rates.
 
-## How settlement works
+## How v2 settlement works
 
 1. An owner registers a boss, three workers and an optional auditor. The owner encrypts a workspace budget and a cumulative cap for each worker.
 2. The boss shields mock USDC, authorizes the contract as operator and posts a public brief via `postTaskFor`. The assigned worker signs completion. Worker outputs in this demo are simulated.
@@ -32,7 +48,7 @@ A research agent sells the same service to several buyers. Public payments tell 
 
 [Architecture and payment flow](docs/ARCHITECTURE.md) · [Architecture image](docs/architecture.png) · [Contract](contracts/VeilAgentPay.sol) · [Browser controller](web/src/workspace.ts)
 
-## Privacy in one minute
+## V2 privacy in one minute
 
 - For a one-task review, the original boss must still be active. Use `discloseTask` with a separate reviewer who has no access to totals. The permanent grant covers only the selected receipt. Existing aggregate permissions remain in force.
 - A worker can decrypt its own earnings and latest payment. The paying boss also sees these, the limits and overall spend.
@@ -63,7 +79,7 @@ A research agent sells the same service to several buyers. Public payments tell 
 
 ## Reproduce without funds
 
-Use Git, Node.js 24.16.0 and npm 11. Check out `main` and run these commands from the repository root. The initial installation and compiler download require network access. Local tests use Hardhat's FHE simulation. No credentials or live transactions are required.
+Use Git, Node.js 24.16.0 and npm 11. Use `main` for the published v2 code. For the v3 preview keep this branch checked out. Run these commands from the repository root. The initial installation and compiler download require network access. Local tests use Hardhat's FHE simulation. No credentials or live transactions are required.
 
 ```sh
 npm ci
@@ -82,6 +98,14 @@ The tools check only type-checks the CLI. To inspect the built UI, run `npm run 
 The contract uses `ZamaBscConfig`, Solidity 0.8.27, Hardhat 3.25.0, `@fhevm/solidity` 0.14.9 and `@fhevm/hardhat-plugin-v3` 0.14.1. The separate web package pins Zama SDK and React SDK 3.9.2 and viem 2.55.19. The lockfile resolves Vite 8.4.4 and React 19.3.1. Browser encryption uses the SDK web transport.
 
 ## Test evidence
+
+All 67 Hardhat simulation cases passed, including [35 v3 tests](test/VeilAgentVaultV3.ts). After installing all three dependency sets and building the frontend, run `npm run test:web`, `npm run test:mcp --prefix tools` and `npm run e2e --prefix web`. The browser test uses Chrome on Windows and Playwright Chromium on Linux.
+
+### Known limitations
+
+V3 offers inspection and simulation in the browser. Live writes use local signers. The work products are synthetic and no model participated in the recorded run. Receipts cannot establish work quality. Permanent grants, small cohorts and collusion can reveal amounts. Only single-task payments are enabled. No independent audit has been performed.
+
+### Earlier test results
 
 - [32 local tests](test/VeilAgentPay.ts) passed, including overflow, workspace isolation, rotation, failed authorization and zero payments. The 25 original cases are joined by seven checks for v2 limits, UTC rollover, actual settlement and receipt access. Main-contract coverage reached 93.13% of lines and 94.64% of statements. Reproduce coverage with `npm run test:coverage`.
 

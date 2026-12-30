@@ -1,5 +1,24 @@
 # Mainnet readiness
 
+## V3 testnet measurements · 29 December 2026
+
+The [deployment](../deployed/bscTestnet-v3.json) used 2,817,382 gas. Runtime code is 12,405 bytes. The [30-transaction run](V3_RUN.md) used 10,772,483 gas. The table uses gas from chain 97 receipts and HCU reconstructed from their executor events with the pinned Hardhat FHE plugin's price table. Depth is the largest weighted dependency path within that transaction. Neither HCU column measures latency. Recompute with `npm run verify:live`. The verifier depends on the plugin's internal receipt parser, so recheck it before upgrading.
+
+| Operation               |     Gas |     HCU | HCU depth |
+| ----------------------- | ------: | ------: | --------: |
+| Deposit                 |  814796 | 1151192 |    772032 |
+| First payment           | 1954026 | 3799384 |    971032 |
+| Second payment          | 1749640 | 3799160 |    971000 |
+| Over-limit zero payment | 1686589 | 3799064 |    971000 |
+| Seal                    |  303201 |  133000 |    133000 |
+| Withdraw                |  722297 |  986064 |    607000 |
+
+A simple sum of the three single-payment HCU measurements is 11,397,608. This is an estimate for planning, not a measured batch. Sequential balance and period updates introduce dependencies. There is no demonstrated safety margin for three transfers in one call, so v3 ships single-task settlement only.
+
+The 60-second minimum is for demonstration. Before production, review withdrawal solvency across the pool, enforce stronger cohort rules, separate keys, and formally test token compatibility and emergency procedures. The [self-review](SECURITY_REVIEW_V3.md) lists additional risks. There is no v3 mainnet deployment.
+
+## Earlier readiness assessment
+
 **Decision on 16 December 2026 — keep Veil Agent Pay on BSC testnet.** The public prototype uses mock tokens, shared signers and an unaudited contract. Its [constructor](../contracts/VeilAgentPay.sol) accepts only chain IDs 97 and 31337. Selecting chain 56 in a wallet cannot turn this build into a production deployment.
 
 ## Network status and addresses

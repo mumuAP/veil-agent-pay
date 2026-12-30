@@ -1,5 +1,17 @@
 # Architecture
 
+## V3 owner-funded workspace
+
+A deposit pulls ERC-7984 tokens from the calling owner into a single contract pool. Only the returned amount increases that owner's encrypted credit. There is no receiver entry point. The owner authorizes the vault temporarily and can revoke that operator grant immediately after deposit. Only an owner can withdraw their credit to their own address. Both credits and debits use the actual token result.
+
+The owner sets the budget, worker limit, per-task maximum and daily cap. Missing limits block positive spending. A delegation has a public expiry. The current boss posts a brief hash with an explicit workspace and optional public label. A worker commits a delivery hash. The owner can cancel unpaid tasks or reassign completed tasks after rotation. A pause blocks settlement but preserves withdrawal.
+
+Settlement checks the assigned boss, worker and public task state, computes all encrypted comparisons and uses a temporary token grant. It debits that workspace and increments daily, lifetime, worker and audit-period counters. A receipt records the amount moved and its encrypted nonzero flag. See [privacy boundaries](CONFIDENTIALITY.md) and [transaction order](V3_RUN.md).
+
+The [CLI](../tools/src/demo-v3.ts) ran the live workflow. The [MCP adapter](MCP.md) exposes a smaller role-specific surface. The v3 browser page reads the recorded workspace, commitments and ACL at a single block per refresh. A pure [simulation](../web/src/vault-model.ts) replays the same [fixture](../web/src/v3-scenario.json) as the Solidity tests, without chain calls.
+
+## V2 browser architecture
+
 The browser holds the role signers. A wallet signs each write and the browser submits it to BSC testnet through viem. The Zama SDK uses its web transport for encryption and permitted decryption. The relayer does not pay workers. The boss's own wrapped-token balance funds each transfer.
 
 The mode switch isolates the guided sandbox from the live workspace. In simulated mode React renders a local calculation with adjustable limits. It does not initialize the live workspace, install transaction automation, query balances or request signatures.

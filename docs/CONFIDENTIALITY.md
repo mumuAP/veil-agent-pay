@@ -1,5 +1,22 @@
 # Who can decrypt what?
 
+## V3 permission boundaries
+
+| Value                                                        | Newly authorized readers                                          |
+| ------------------------------------------------------------ | ----------------------------------------------------------------- |
+| Workspace credit, cumulative spend, daily usage and all caps | Owner                                                             |
+| Per-worker income and latest transfer                        | That worker                                                       |
+| Task amount and encrypted nonzero flag                       | Paying boss, assigned worker and an explicitly disclosed reviewer |
+| Sealed period snapshot                                       | Owner and the auditor selected at sealing                         |
+
+The current auditor receives no running total by default. The owner can close a period after 60 seconds from its first processed task, with at least three processed tasks and two worker addresses. Periods do not overlap. The owner controls closing time and can delay it. Zero transfers count. A second address does not establish an independent party. Combining a snapshot with disclosed receipts, known amounts or collusion may reveal a fee. This reduces direct snapshot differencing without guaranteeing anonymity. The owner still sees live totals.
+
+Only the assigned paying boss while active can disclose a paid task. A disclosure grants permanent access to its amount and execution flag. Rotation, expiry or pausing cannot revoke older grants or downloaded plaintext. The browser checks the public ACL at one block. A grant alone cannot guarantee successful decryption. A signed permit and relayer availability are also required.
+
+Descriptions, delivery commitments, assignments, counts and timing remain public. Low-entropy text hashes can be guessed. Use a high-entropy salt and keep the exact preimage off chain. The example uses predictable synthetic text for reproducibility. No sensitive deliverables were used.
+
+## V1 and v2 access model
+
 Consider the research agent's fee. Anyone can see the task was processed. A research worker can read its own credited amount. An auditor can read what the workspace spent across workers. If the auditor checks the total immediately before and after this one payment, the difference can still reveal the fee.
 
 ## Data on chain
