@@ -7,7 +7,9 @@
     "demo": "tsx src/demo.ts",
     "agents": "tsx src/agents.ts",
     "check": "tsc --noEmit",
-    "demo:v3": "tsx src/demo-v3.ts"
+    "demo:v3": "tsx src/demo-v3.ts",
+    "mcp": "tsx src/mcp.ts",
+    "test:mcp": "tsx src/scripted-mcp.ts"
   },
   "dependencies": {
     "@types/node": "^24.0.0",

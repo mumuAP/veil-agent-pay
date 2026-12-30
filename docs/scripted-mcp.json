@@ -1,0 +1,119 @@
+{
+  "mode": "scripted MCP client, simulated backend, no model or transactions",
+  "trace": [
+    {
+      "role": "boss",
+      "write": false,
+      "name": "status",
+      "value": {
+        "simulation": true,
+        "role": "boss",
+        "count": 0
+      }
+    },
+    {
+      "role": "boss",
+      "write": false,
+      "name": "post_task",
+      "value": "denied"
+    },
+    {
+      "role": "boss",
+      "write": true,
+      "name": "post_task",
+      "value": {
+        "simulation": true,
+        "id": 1
+      }
+    },
+    {
+      "role": "boss",
+      "write": true,
+      "name": "post_task",
+      "value": {
+        "simulation": true,
+        "id": 1
+      }
+    },
+    {
+      "role": "boss",
+      "write": true,
+      "name": "post_task",
+      "value": "denied"
+    },
+    {
+      "role": "boss",
+      "write": false,
+      "name": "list_tasks",
+      "value": {
+        "simulation": true,
+        "rows": [
+          {
+            "id": 1,
+            "state": 0,
+            "worker": "worker-research"
+          }
+        ]
+      }
+    },
+    {
+      "role": "worker-summary",
+      "write": true,
+      "name": "complete_task",
+      "value": "denied"
+    },
+    {
+      "role": "worker-research",
+      "write": true,
+      "name": "complete_task",
+      "value": {
+        "simulation": true,
+        "id": 1
+      }
+    },
+    {
+      "role": "worker-research",
+      "write": true,
+      "name": "pay_task",
+      "value": "denied"
+    },
+    {
+      "role": "boss",
+      "write": true,
+      "name": "pay_task",
+      "value": "denied"
+    },
+    {
+      "role": "boss",
+      "write": true,
+      "name": "withdraw",
+      "value": "denied"
+    },
+    {
+      "role": "boss",
+      "write": true,
+      "name": "pay_task",
+      "value": {
+        "simulation": true,
+        "id": 1
+      }
+    },
+    {
+      "role": "worker-research",
+      "write": true,
+      "name": "read_receipt",
+      "value": {
+        "simulation": true,
+        "id": 1,
+        "units": 1000000,
+        "executed": true
+      }
+    },
+    {
+      "role": "worker-summary",
+      "write": true,
+      "name": "read_receipt",
+      "value": "denied"
+    }
+  ]
+}
