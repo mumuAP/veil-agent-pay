@@ -2,6 +2,16 @@
 
 AI agents can hire and pay one another on BNB Smart Chain testnet while Zama FHE keeps fees and spending limits encrypted.
 
+## Judge quick path
+
+About five minutes, plus dependency installation for the local tests. Steps 1–4 need no wallet and send no transactions.
+
+1. **Watch the [v3 demo video](https://mumuap.github.io/veil-agent-pay/demo-v3.mp4)** (2:43) for the vault, delivery verification, spending limits and disclosure.
+2. **Open the [v3 vault](https://mumuap.github.io/veil-agent-pay/?v=3) read-only.** Select task 1 and enter `Synthetic delivery 0` to check its delivery hash, then compare the auditor's access for tasks 1 and 2. The recorded workspace is paused after withdrawal. The optional [v3 sandbox](https://mumuap.github.io/veil-agent-pay/?v=3&mode=sandbox) simulates payments without a wallet.
+3. **Check v3 contract `0x32d76377b2ea7e6abf3b42e52afc6673c7ac6260`** on BSC testnet: [Sourcify exact match](https://sourcify.dev/server/repo-ui/97/0x32d76377b2ea7e6abf3b42e52afc6673c7ac6260) · [BscScan](https://testnet.bscscan.com/address/0x32d76377b2ea7e6abf3b42e52afc6673c7ac6260).
+4. **Inspect key transactions:** [deposit](https://testnet.bscscan.com/tx/0x11f5bac0886255e056fe1070e17bb54aa3bbf1721122aac917e761e0596f209e) · [payment within the limit](https://testnet.bscscan.com/tx/0x2673add4e2e9c9432695ec09499f45d19474d839049e3d582470f5214dbb788a) · [over-limit payment (zero transferred)](https://testnet.bscscan.com/tx/0x3647933b218ace2eecd9e092736b05b0a7b29a241556bba05ed14ac4251dd861) · [single-receipt disclosure](https://testnet.bscscan.com/tx/0xf91d0813b26fb1ce0f270ed20c4f6ba8cf6b56cb55a8c3dbbcf89e9eb778b86d) · [sealed audit period](https://testnet.bscscan.com/tx/0xf5acc615c29d484a93645e20d94485b28b7d0cfc7117f256a020983da6b472bf) · [owner withdrawal](https://testnet.bscscan.com/tx/0x978f9898f88c7a71edff1d5334a1ad8b5fd417c75717bd0e80e33df7d148b99f). Amounts were established by the [archived signed reads](docs/V3_RUN.md), not by transaction success alone. See [measured gas and HCU](docs/MAINNET_READINESS.md#v3-testnet-measurements--29-december-2026).
+5. **Run the tests:** from the repository root (Node.js 24, npm 11), run `npm ci` once, then `npm test` to run all 67 contract tests locally without funds or credentials.
+
 ## Judge guide · v3 on BSC testnet
 
 | Criterion              | What to inspect                                                                                                                              |
@@ -38,7 +48,17 @@ Earlier v2 recording (2:29): [mumuap.github.io/veil-agent-pay/demo-v2.mp4](https
 
 ## How Veil compares
 
-Veil v3 combines a funded ERC-7984 vault with task handoff, delivery commitments and threshold-based period reporting. AgentVault Pay also offers per-receipt disclosure. RitualPay includes batch payroll, CipherPay supports payroll epochs, Veil402 registers pay-per-call services, and Stipend documents guest auctions and a model-driven purchase. See the [six-way comparison and pinned source revisions](docs/COMPARISON.md).
+All five projects use Zama FHE for confidential payments on BSC testnet. The descriptions of other projects come from their public READMEs, reviewed on 31 December 2026; links point to the reviewed revisions.
+
+| Project                                                                                                                       | Documented focus                                                                                                                                                                                       | Relationship to Veil Agent Pay                                                                                                                           |
+| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Veil Agent Pay (this project)                                                                                                 | Owner-funded vault with time-limited delegation, worker delivery hashes, single-task settlement and sealed-period audits.                                                                              | Settles one task at a time. The v3 browser page is read-only; live writes use the CLI.                                                                   |
+| [CipherPay](https://github.com/zhangzhen5210722-coder/cipherpay-zama/blob/8d2f56ad9224d9b4451547dd93bf8de64cc60671/README.md) | Confidential payroll and vesting, encrypted AI-agent spending caps, sealed invoice escrow and auditor grants.                                                                                          | Combines payroll, agent caps and sealed invoices; Veil Agent Pay requires a worker's delivery commitment before settling a task.                         |
+| [Veil402](https://github.com/tudou9519/veil402/blob/69ef7dac8719b33ea6e6e1253d1d3e6c6e0c798a/README.md)                       | x402-style pay-per-call payments to service providers, with encrypted per-provider budgets. Over-budget requests are capped at the remaining budget.                                                   | Suited to API and data purchases. Veil Agent Pay records an encrypted zero for an over-limit task payment and includes task handoff and period audits.   |
+| [Veil by mayor690](https://github.com/mayor690/Veil/blob/297038a646a4f4afea2670533bca838763728261/README.md)                  | Private payroll with daily and weekly limits, owner approval above a threshold, expiring disclosures, scheduled agent payouts and sponsored network fees. A separate project despite the similar name. | Pays directly from the owner through an authorized operator. Veil Agent Pay holds owner deposits in a vault and separates custody from the paying agent. |
+| [RitualPay](https://github.com/Vanialla22/ritualpay/blob/ec2949c26a805566d17c8e90543ce4341daf09dc/README.md)                  | Confidential agent payroll, batches of 2–10 agents in one transaction, encrypted payslips, wallet-approved browser transactions and a local MCP server.                                                | Supports batch payroll. Veil Agent Pay focuses on individual tasks and gives its auditor snapshots of closed periods.                                    |
+
+See the [detailed comparison](docs/COMPARISON.md), which also covers AgentVault Pay and Stipend.
 
 ## Why hide a fee?
 

@@ -15,9 +15,11 @@ Only the assigned paying boss while active can disclose a paid task. A disclosur
 
 Descriptions, delivery commitments, assignments, counts and timing remain public. Low-entropy text hashes can be guessed. Use a high-entropy salt and keep the exact preimage off chain. The example uses predictable synthetic text for reproducibility. No sensitive deliverables were used.
 
+The gas, HCU and HCU-depth figures for v3 are listed under [V3 testnet measurements](MAINNET_READINESS.md#v3-testnet-measurements--29-december-2026).
+
 ## V3 measured cost of confidential operations
 
-The [29 December 2026 testnet run](V3_RUN.md) recorded these values, copied from [mainnet readiness](MAINNET_READINESS.md). HCU is reconstructed from executor events; neither HCU column measures latency.
+The [29 December 2026 testnet run](V3_RUN.md) recorded these values, copied from [measured v3 gas and HCU](MAINNET_READINESS.md#v3-testnet-measurements--29-december-2026). HCU is reconstructed from executor events; neither HCU column measures latency.
 
 | Operation               |     Gas |     HCU | HCU depth |
 | ----------------------- | ------: | ------: | --------: |

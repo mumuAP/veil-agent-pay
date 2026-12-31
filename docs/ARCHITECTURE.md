@@ -8,11 +8,13 @@ The owner sets the budget, worker limit, per-task maximum and daily cap. Missing
 
 Settlement checks the assigned boss, worker and public task state, computes all encrypted comparisons and uses a temporary token grant. It debits that workspace and increments daily, lifetime, worker and audit-period counters. A receipt records the amount moved and its encrypted nonzero flag. See [privacy boundaries](CONFIDENTIALITY.md) and [transaction order](V3_RUN.md).
 
+For the cost of these confidential operations, see the [measured v3 gas, HCU and HCU depth](MAINNET_READINESS.md#v3-testnet-measurements--29-december-2026).
+
 The [CLI](../tools/src/demo-v3.ts) ran the live workflow. The [MCP adapter](MCP.md) exposes a smaller role-specific surface. The v3 browser page reads the recorded workspace, commitments and ACL at a single block per refresh. A pure [simulation](../web/src/vault-model.ts) replays the same [fixture](../web/src/v3-scenario.json) as the Solidity tests, without chain calls.
 
 ## V3 measured gas and HCU
 
-Measured on BSC testnet on 29 December 2026. [Deployment](../deployed/bscTestnet-v3.json) used 2,817,382 gas, and the [30-transaction run](V3_RUN.md) used 10,772,483 gas. Gas comes from chain 97 receipts; HCU is reconstructed from executor events with the pinned Hardhat FHE plugin's price table. Depth is the largest weighted dependency path within that transaction. Neither HCU column measures latency. See [mainnet readiness](MAINNET_READINESS.md) and [judge evidence](../JUDGE_EVIDENCE.md).
+Measured on BSC testnet on 29 December 2026. [Deployment](../deployed/bscTestnet-v3.json) used 2,817,382 gas, and the [30-transaction run](V3_RUN.md) used 10,772,483 gas. Gas comes from chain 97 receipts; HCU is reconstructed from executor events with the pinned Hardhat FHE plugin's price table. Depth is the largest weighted dependency path within that transaction. Neither HCU column measures latency. See the [full measurement report](MAINNET_READINESS.md#v3-testnet-measurements--29-december-2026) and [judge evidence](../JUDGE_EVIDENCE.md).
 
 | Operation               |     Gas |     HCU | HCU depth |
 | ----------------------- | ------: | ------: | --------: |
