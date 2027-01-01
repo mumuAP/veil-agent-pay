@@ -32,3 +32,13 @@ This update rechecks four Zama-track projects against their public READMEs and a
 - **Veil Agent Pay:** requires the assigned worker to commit a delivery hash before the boss settles, keeps withdrawal rights with the owner, and combines expiry, pause and task handoff. See [confidentiality boundaries](CONFIDENTIALITY.md) and [measured gas and HCU](MAINNET_READINESS.md#v3-testnet-measurements--29-december-2026).
 
 These are documented design differences, not a ranking. The other projects were not independently tested for this update.
+
+## AgentCap v2, reviewed on 1 January 2027
+
+[AgentCap v2](https://github.com/xuy227606-star/agentcap/blob/e0200c59ff764a75b7521d0b28ee6481828afec7/README.md) · [HackQuest](https://www.hackquest.io/projects/AgentCap-v2-—-A-Working-Confidential-Spending-Control-Layer-for-AI-Agents) · [Judge Mode](https://xuy227606-star.github.io/agentcap/). This review uses its public README and project page. Its deployment was not independently tested here.
+
+- **Scope.** An owner funds an encrypted budget for one AI agent. The agent pays vendors, and a payment above the remaining budget moves an encrypted zero without reverting. Version 2 adds top-ups, an owner withdrawal of the remainder, reentrancy protection and an optional vendor allowlist.
+- **Evidence.** Its README reports 39 Foundry tests, verified source, 46 recorded payments, two live MCP payments, a 20-question judge FAQ and a seven-attack scorecard. Its Judge Mode opens directly on the hosted page.
+- **Gas side channel.** AgentCap v2 reports a steady-state sample of 40 interleaved payments in which a gas-only classifier performed at chance, and notes that the first payment of an epoch is identifiable by gas.
+- **Veil Agent Pay.** Settles individual tasks between an owner, a delegated paying agent and workers. The worker commits a delivery hash before settlement, the owner keeps withdrawal rights, and four encrypted limits, selective disclosure and sealed audit periods apply. Its MCP server is read-only by default and its recorded MCP run is a simulation.
+- **Observer findings.** Veil Agent Pay's recorded v3 payments show no amounts in events. They also show lower gas for the zero payment, and local traces attribute a similar gap to storage costs in the mock coprocessor. See [what a public observer sees](OBSERVER.md). Unlike AgentCap v2, this project does not claim that gas hides a zero payment.

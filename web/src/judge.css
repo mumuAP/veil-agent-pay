@@ -1,0 +1,121 @@
+.judge {
+  max-width: 1080px;
+  margin: 16px auto;
+  padding: 22px 24px;
+  border: 1px solid #bfe3d6;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #14312d;
+  font-family: 'Inter Variable', Inter, system-ui, sans-serif;
+  box-shadow: 0 6px 24px rgba(16, 52, 47, 0.06);
+}
+.judge.compact {
+  margin: 0 0 16px;
+}
+.judge-kicker {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  color: #0b7a5a;
+}
+.judge h2 {
+  margin: 6px 0 4px;
+  font-size: 26px;
+}
+.judge h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+.judge p {
+  margin: 4px 0 10px;
+  line-height: 1.55;
+  color: #3d5a55;
+}
+.judge a {
+  color: #0b6b50;
+  font-weight: 600;
+}
+.judge-steps {
+  margin: 8px 0 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+}
+.judge-steps li {
+  line-height: 1.55;
+}
+.judge code,
+.vault .judge code {
+  display: inline;
+  background: #eef7f3;
+  padding: 1px 5px;
+  margin: 0;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.observer {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed #c6e7dc;
+}
+.judge-button {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 16px;
+  background: #0f342f;
+  color: #7df6c6;
+  font-weight: 700;
+  cursor: pointer;
+}
+.judge-button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.judge-table {
+  overflow-x: auto;
+  margin-top: 14px;
+}
+.judge table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.judge td {
+  white-space: nowrap;
+}
+.judge tbody th {
+  min-width: 150px;
+}
+.judge th,
+.judge td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid #e3efea;
+  vertical-align: top;
+}
+.judge thead th {
+  color: #456460;
+  font-weight: 650;
+}
+.findings {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  line-height: 1.55;
+}
+.findings .warn {
+  background: #fff7e6;
+  border-left: 3px solid #e0a526;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+@media (max-width: 640px) {
+  .judge {
+    padding: 16px;
+    margin: 12px;
+  }
+  .judge.compact {
+    margin: 0 0 12px;
+  }
+}

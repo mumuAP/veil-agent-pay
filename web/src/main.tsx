@@ -37,6 +37,7 @@ import './guide.css';
 import { Modes, GasStrip, Sandbox } from './Guide';
 import { v2 } from './chain';
 import { Vault } from './Vault';
+import { JudgePanel } from './JudgePanel';
 
 const github = 'https://github.com/mumuAP/veil-agent-pay/tree/main';
 const scan = 'https://testnet.bscscan.com/';
@@ -584,6 +585,7 @@ function Dashboard() {
         </div>
       </header>
       <main className="page">
+        <JudgePanel />
         <Modes />
         <a className="read-link" href="?v=3">
           Open v3 vault →

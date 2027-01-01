@@ -5,6 +5,7 @@ import { simulate, scenario } from './vault-model';
 import deployment from '../../deployed/bscTestnet-v3.json';
 import contractAbi from '../../abi/VeilAgentVaultV3.json';
 import './vault.css';
+import { JudgePanel } from './JudgePanel';
 
 const address = getAddress(deployment.VeilAgentVaultV3),
   owner = getAddress(deployment.deployer);
@@ -308,6 +309,7 @@ export function Vault() {
             Simulated vault
           </a>
         </nav>
+        <JudgePanel compact />
         <div className="simhero">
           <div className="eyebrow">
             VEIL AGENT PAY　/　V3　·　{simulated ? 'SIMULATED' : 'BSC TESTNET 97 · READ ONLY'}

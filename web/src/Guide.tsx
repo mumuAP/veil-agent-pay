@@ -1,3 +1,4 @@
+import { JudgePanel } from './JudgePanel';
 import { useEffect, useState } from 'react';
 import { ArrowRight, ChevronLeft, Play, Pause, RotateCcw } from 'lucide-react';
 import { rpc, roles, contract, v2 } from './chain';
@@ -205,6 +206,7 @@ export function Sandbox() {
     <div className="simulation">
       <header className="simlabel">SIMULATED SANDBOX (NO ON-CHAIN TX)</header>
       <main className="page">
+        <JudgePanel />
         <Modes simulated />
         <section className="simhero">
           <div className="eyebrow">VEIL AGENT PAY　 /　 V2　 ·　 STEP {step} OF 13</div>
