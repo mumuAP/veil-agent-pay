@@ -48,3 +48,61 @@ test('payment queue skips an already paid task', async () => {
   });
   assert.equal(sends, 1);
 });
+test('payment queue marks a missing next task and continues', async () => {
+  const paid = new Set(['2']);
+  let sends = 0;
+  const items = [
+    { taskId: '2', amount: '10', status: 'queued' },
+    { taskId: '3', amount: '11', status: 'queued' },
+  ];
+  await processPaymentQueue(items, {
+    readState: async (id) => {
+      if (id === '3') throw Error('The contract function "getTask" reverted with the following reason:\nInvalid()');
+      return paid.has(id) ? 2 : 1;
+    },
+    pay: async () => {
+      sends += 1;
+      return '0xabc';
+    },
+  });
+  assert.equal(items[0].status, 'skipped');
+  assert.equal(items[0].error, 'Already paid. No second payment was sent.');
+  assert.equal(items[1].status, 'failed');
+  assert.equal(items[1].error, 'Task does not exist.');
+  assert.equal(sends, 0);
+  await processPaymentQueue(items, {
+    readState: async (id) => {
+      if (id === '3') throw Error('Invalid()');
+      return paid.has(id) ? 2 : 1;
+    },
+    pay: async () => {
+      sends += 1;
+      return '0xdef';
+    },
+  });
+  assert.equal(sends, 0);
+  assert.equal(items[1].error, 'Task does not exist.');
+});
+test('payment queue still pays the current task when the next task is missing', async () => {
+  const paid = new Set();
+  let sends = 0;
+  const items = [
+    { taskId: '4', amount: '12', status: 'queued' },
+    { taskId: '5', amount: '13', status: 'queued' },
+  ];
+  await processPaymentQueue(items, {
+    readState: async (id) => {
+      if (id === '5') throw Error('Invalid()');
+      return paid.has(id) ? 2 : 1;
+    },
+    pay: async (item) => {
+      sends += 1;
+      paid.add(item.taskId);
+      return '0xaaa';
+    },
+  });
+  assert.equal(items[0].status, 'paid');
+  assert.equal(items[1].status, 'failed');
+  assert.equal(items[1].error, 'Task does not exist.');
+  assert.equal(sends, 1);
+});

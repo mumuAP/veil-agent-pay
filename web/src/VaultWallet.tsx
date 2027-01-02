@@ -177,7 +177,12 @@ export function VaultWallet() {
               save: (next) => setQueue([...next]),
             });
             setQueue([...items]);
-            setStatus('Queue finished. Paid tasks are skipped on retry.');
+            const missing = items.some((item) => item.error === 'Task does not exist.');
+            setStatus(
+              missing
+                ? 'Queue finished. A missing task was marked failed. Paid tasks are skipped on retry.'
+                : 'Queue finished. Paid tasks are skipped on retry.',
+            );
           })
         }
       >
