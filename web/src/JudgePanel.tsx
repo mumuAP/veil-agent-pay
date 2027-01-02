@@ -155,10 +155,10 @@ function ObserverCheck() {
             <li className="warn">
               <b>Gas is lower for zero payments, and we do not claim otherwise.</b> On the public testnet receipts the
               zero payment used {rows[2].gas.toLocaleString('en-US')} gas, against {rows[1].gas.toLocaleString('en-US')}{' '}
-              for the preceding paid one. Local traces show why: the mock coprocessor stores plaintext values, and
-              writing zero into an empty slot is cheaper than writing a non-zero value. Whether the production
-              coprocessor behaves the same way is not established by three payments, so an observer may be able to tell
-              a zero payment from a paid one by gas. The amount itself is not revealed this way.
+              for the preceding paid one. Those two payments also differ in worker history. Local traces with the same
+              worker still show a gap, because the mock coprocessor stores plaintext values and writing zero is cheaper.
+              Whether the production coprocessor behaves the same way is not established, so an observer may be able to
+              tell a zero payment from a paid one by gas. The amount itself is not revealed this way.
             </li>
           </ul>
         </div>
@@ -190,8 +190,8 @@ export function JudgePanel({ compact = false }: { compact?: boolean }) {
           delivery hash, then compare the auditor row for tasks 1 and 2. <a href="?v=3">Open the live vault →</a>
         </li>
         <li>
-          <b>Try the spending limits.</b> In the simulated vault, press its button that processes every task: requests above a
-          limit pay 0. <a href="?v=3&mode=sandbox">Open the simulated vault →</a>
+          <b>Try the spending limits.</b> In the simulated vault, press its button that processes every task: requests
+          above a limit pay 0. <a href="?v=3&mode=sandbox">Open the simulated vault →</a>
         </li>
         <li>
           <b>Verify the contract.</b>{' '}
@@ -212,7 +212,7 @@ export function JudgePanel({ compact = false }: { compact?: boolean }) {
           <a href={repo + 'JUDGE_EVIDENCE.md'} target="_blank" rel="noreferrer">
             judge evidence ↗
           </a>{' '}
-          and run <code>npm test</code> (67 contract tests).
+          and run <code>npm test</code> (71 contract tests).
         </li>
       </ol>
       <ObserverCheck />

@@ -13,7 +13,7 @@ The [deployment](../deployed/bscTestnet-v3.json) used 2,817,382 gas. Runtime cod
 | Seal                    |  303201 |  133000 |    133000 |
 | Withdraw                |  722297 |  986064 |    607000 |
 
-A simple sum of the three single-payment HCU measurements is 11,397,608. This is an estimate for planning, not a measured batch. Sequential balance and period updates introduce dependencies. There is no demonstrated safety margin for three transfers in one call, so v3 ships single-task settlement only.
+A simple sum of the three single-payment HCU measurements is 11,397,608. Local measurements on 2 January 2027 recorded a 2-payment batch at 7,488,128 HCU and depth 1,917,000, and a 3-payment batch at 11,232,192 HCU and depth 2,863,000. Both sit under the 20,000,000 / 5,000,000 limits on the local cleartext stack. Testnet batches were not sent. `payTasks` accepts two or three completed tasks and reverts if any task is already paid. The client queue can still retry one payment at a time.
 
 The 60-second minimum is for demonstration. Before production, review withdrawal solvency across the pool, enforce stronger cohort rules, separate keys, and formally test token compatibility and emergency procedures. The [self-review](SECURITY_REVIEW_V3.md) lists additional risks. There is no v3 mainnet deployment.
 

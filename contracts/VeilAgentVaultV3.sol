@@ -254,6 +254,19 @@ contract VeilAgentVaultV3 is ZamaBscConfig {
         return FHE.select(ok, x, FHE.asEuint64(0));
     }
     function payTask(uint256 id, externalEuint64 amount, bytes calldata proof) external guarded {
+        _pay(id, amount, proof);
+    }
+    /// @notice Settle up to three completed tasks in one call. A retry of an already paid task reverts.
+    function payTasks(
+        uint256[] calldata ids,
+        externalEuint64[] calldata amounts,
+        bytes[] calldata proofs
+    ) external guarded {
+        if (ids.length < 2 || ids.length != amounts.length || ids.length != proofs.length || ids.length > 3)
+            revert Invalid();
+        for (uint256 i = 0; i < ids.length; i++) _pay(ids[i], amounts[i], proofs[i]);
+    }
+    function _pay(uint256 id, externalEuint64 amount, bytes calldata proof) private {
         Task storage t = _task(id);
         Space storage s = spaces[t.owner];
         _boss(s, t.boss);

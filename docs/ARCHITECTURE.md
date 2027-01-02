@@ -10,7 +10,7 @@ Settlement checks the assigned boss, worker and public task state, computes all 
 
 For the cost of these confidential operations, see the [measured v3 gas, HCU and HCU depth](MAINNET_READINESS.md#v3-testnet-measurements--29-december-2026).
 
-The [CLI](../tools/src/demo-v3.ts) ran the live workflow. The [MCP adapter](MCP.md) exposes a smaller role-specific surface. The v3 browser page reads the recorded workspace, commitments and ACL at a single block per refresh. A pure [simulation](../web/src/vault-model.ts) replays the same [fixture](../web/src/v3-scenario.json) as the Solidity tests, without chain calls.
+The [CLI](../tools/src/demo-v3.ts) ran the live workflow. The [MCP adapter](MCP.md) exposes a smaller role-specific surface. The default v3 browser page reads the recorded workspace, commitments and ACL at a single block per refresh. An optional wallet page connects a visitor wallet, encrypts the fee, and can post, deliver, pay and disclose. It stores no funding keys. A pure [simulation](../web/src/vault-model.ts) replays the same [fixture](../web/src/v3-scenario.json) as the Solidity tests, without chain calls.
 
 ## V3 measured gas and HCU
 
@@ -25,7 +25,7 @@ Measured on BSC testnet on 29 December 2026. [Deployment](../deployed/bscTestnet
 | Seal                    |  303201 |  133000 |    133000 |
 | Withdraw                |  722297 |  986064 |    607000 |
 
-v3 supports single-task settlement only; there is no demonstrated HCU safety margin for three transfers in one call.
+Local measurements found 2-payment and 3-payment batches inside the documented HCU limits. Testnet batches were not sent. A client queue can retry one payment at a time and skips a task that is already paid.
 
 ## V2 browser architecture
 

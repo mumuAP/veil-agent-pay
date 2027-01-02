@@ -296,6 +296,63 @@ void describe('VeilAgentVaultV3', async () => {
     }
     assert.equal(await dec((await totals())[1]), BigInt(total));
   });
+  check('batch of two payments settles independently', async ({ v, done, enc, dec, balance }) => {
+    const first = await done();
+    const second = await done(b);
+    const [h1, p1] = await enc(40n, boss);
+    const [h2, p2] = await enc(50n, boss);
+    await v.write.payTasks(
+      [
+        [first, second],
+        [h1, h2],
+        [p1, p2],
+      ],
+      { account: boss },
+    );
+    assert.equal(await dec((await v.read.getReceipt([first]))[0], a), 40n);
+    assert.equal(await dec((await v.read.getReceipt([second]))[0], b), 50n);
+    assert.equal(await balance(), 410n);
+    await assert.rejects(
+      v.write.payTasks(
+        [
+          [first, second],
+          [h1, h2],
+          [p1, p2],
+        ],
+        { account: boss },
+      ),
+      /WrongState/,
+    );
+  });
+  check('batch of three includes a zero settlement', async ({ v, done, enc, dec, flag }) => {
+    const ids = [await done(), await done(b), await done()];
+    const inputs = await Promise.all([80n, 70n, 121n].map((n) => enc(n, boss)));
+    await v.write.payTasks([ids, inputs.map((x) => x[0]), inputs.map((x) => x[1])], { account: boss });
+    assert.equal(await dec((await v.read.getReceipt([ids[0]]))[0], a), 80n);
+    assert.equal(await dec((await v.read.getReceipt([ids[1]]))[0], b), 70n);
+    assert.equal(await dec((await v.read.getReceipt([ids[2]]))[0], a), 0n);
+    assert.equal(await flag((await v.read.getReceipt([ids[2]]))[1], a), false);
+  });
+  check('batch rejects a single id or a replayed task', async ({ v, done, enc, settle }) => {
+    const id = await done();
+    const [h, p] = await enc(10n, boss);
+    await assert.rejects(v.write.payTasks([[id], [h], [p]], { account: boss }), /Invalid/);
+    await settle(id, 10n);
+    const other = await done();
+    const [h2, p2] = await enc(11n, boss);
+    await assert.rejects(
+      v.write.payTasks(
+        [
+          [id, other],
+          [h, h2],
+          [p, p2],
+        ],
+        { account: boss },
+      ),
+      /WrongState/,
+    );
+    assert.equal((await v.read.getTask([other])).state, 1);
+  });
   void it('shared sandbox vector and measured HCU', async () => {
     const sc = JSON.parse(readFileSync('web/src/v3-scenario.json', 'utf8')) as {
       balance: number;

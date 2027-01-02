@@ -6,6 +6,8 @@ import deployment from '../../deployed/bscTestnet-v3.json';
 import contractAbi from '../../abi/VeilAgentVaultV3.json';
 import './vault.css';
 import { JudgePanel } from './JudgePanel';
+import { lazy, Suspense } from 'react';
+const VaultWallet = lazy(() => import('./VaultWallet').then((m) => ({ default: m.VaultWallet })));
 
 const address = getAddress(deployment.VeilAgentVaultV3),
   owner = getAddress(deployment.deployer);
@@ -295,32 +297,44 @@ function Live() {
   );
 }
 export function Vault() {
-  const simulated = new URLSearchParams(location.search).get('mode') === 'sandbox';
+  const mode = new URLSearchParams(location.search).get('mode');
+  const simulated = mode === 'sandbox';
+  const wallet = mode === 'wallet';
   return (
     <div className="vault">
       {simulated && <header className="simlabel">SIMULATED VAULT (NO ON-CHAIN TX)</header>}
+      {wallet && <header className="simlabel">OPTIONAL WALLET · NO FUNDING KEYS IN THIS PAGE</header>}
       <main className="page">
         <nav className="switcher">
           <a href="./">← V2 workspace</a>
-          <a aria-current={!simulated ? 'page' : undefined} href="?v=3">
+          <a aria-current={!simulated && !wallet ? 'page' : undefined} href="?v=3">
             Live vault
           </a>
           <a aria-current={simulated ? 'page' : undefined} href="?v=3&mode=sandbox">
             Simulated vault
           </a>
+          <a aria-current={wallet ? 'page' : undefined} href="?v=3&mode=wallet">
+            Wallet payment
+          </a>
         </nav>
+        {wallet && (
+          <Suspense fallback={<p>Loading wallet payment…</p>}>
+            <VaultWallet />
+          </Suspense>
+        )}
         <JudgePanel compact />
         <div className="simhero">
           <div className="eyebrow">
-            VEIL AGENT PAY　/　V3　·　{simulated ? 'SIMULATED' : 'BSC TESTNET 97 · READ ONLY'}
+            VEIL AGENT PAY　/　V3　·　
+            {simulated ? 'SIMULATED' : wallet ? 'OPTIONAL WALLET' : 'BSC TESTNET 97 · READ ONLY'}
           </div>
           <h1>Owner-funded vault</h1>
           <p>
             The owner holds withdrawal rights. A delegated boss can only settle assigned work within encrypted limits.
           </p>
-          {!simulated && <a href={scan + address}>Contract · {short(address)} ↗</a>}
+          {!simulated && !wallet && <a href={scan + address}>Contract · {short(address)} ↗</a>}
         </div>
-        {simulated ? <Lab /> : <Live />}
+        {simulated ? <Lab /> : wallet ? null : <Live />}
       </main>
     </div>
   );
