@@ -16,19 +16,31 @@ export type QueueIo = {
 const paid = 2;
 const completed = 1;
 
-export function plainTaskError(error: unknown) {
-  const text = error instanceof Error ? error.message : String(error ?? '');
-  if (/invalid|does not exist|unknown task|reverted/i.test(text)) return 'Task does not exist.';
-  if (/already paid/i.test(text)) return 'Already paid. No second payment was sent.';
-  if (/not completed/i.test(text)) return 'Task is not completed.';
+function errorText(error: unknown) {
+  return error instanceof Error ? error.message : String(error ?? '');
+}
+
+export function plainReadError(error: unknown) {
+  const text = errorText(error);
+  if (/Invalid\(\)|does not exist|unknown task/i.test(text)) return 'Task does not exist.';
   return 'Task could not be read.';
+}
+
+export function plainPaymentError(error: unknown) {
+  const text = errorText(error);
+  if (/Paused/i.test(text)) return 'The workspace is paused.';
+  if (/Unauthorized/i.test(text)) return 'The connected wallet is not allowed to pay.';
+  if (/WrongState/i.test(text)) return 'The task is not ready to pay.';
+  if (/already paid/i.test(text)) return 'Already paid. No second payment was sent.';
+  if (/not completed/i.test(text)) return 'The task is not ready to pay.';
+  return 'The payment failed.';
 }
 
 async function readQueueState(io: QueueIo, taskId: string) {
   try {
     return { state: await io.readState(taskId) };
   } catch (error) {
-    return { error: plainTaskError(error) };
+    return { error: plainReadError(error) };
   }
 }
 
@@ -59,18 +71,18 @@ export async function processPaymentQueue(items: QueueItem[], io: QueueIo) {
     try {
       item.hash = await io.pay(item);
     } catch (e) {
-      item.error = plainTaskError(e);
+      item.error = plainPaymentError(e);
     }
     const after = await readQueueState(io, item.taskId);
     if (after.error) {
       item.status = item.hash ? 'paid' : 'failed';
-      item.error = item.hash ? undefined : after.error;
+      item.error = item.hash ? undefined : (item.error ?? after.error);
     } else if (after.state === paid) {
       item.status = item.hash ? 'paid' : 'skipped';
       if (!item.hash) item.error = 'Already paid. No second payment was sent.';
     } else {
       item.status = 'failed';
-      item.error ??= 'Payment did not reach the paid state.';
+      item.error ??= 'The payment failed.';
     }
     io.save?.(items);
   }

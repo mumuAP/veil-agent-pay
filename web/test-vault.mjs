@@ -106,3 +106,25 @@ test('payment queue still pays the current task when the next task is missing', 
   assert.equal(items[1].error, 'Task does not exist.');
   assert.equal(sends, 1);
 });
+test('payment queue reports a paused workspace without calling it a missing task', async () => {
+  const items = [{ taskId: '6', amount: '14', status: 'queued' }];
+  await processPaymentQueue(items, {
+    readState: async () => 1,
+    pay: async () => {
+      throw Error('The contract function "payTask" reverted with the following reason:\nPaused()');
+    },
+  });
+  assert.equal(items[0].status, 'failed');
+  assert.equal(items[0].error, 'The workspace is paused.');
+});
+test('payment queue reports an unauthorized payer without calling it a missing task', async () => {
+  const items = [{ taskId: '7', amount: '15', status: 'queued' }];
+  await processPaymentQueue(items, {
+    readState: async () => 1,
+    pay: async () => {
+      throw Error('The contract function "payTask" reverted with the following reason:\nUnauthorized()');
+    },
+  });
+  assert.equal(items[0].status, 'failed');
+  assert.equal(items[0].error, 'The connected wallet is not allowed to pay.');
+});
