@@ -39,7 +39,8 @@
     "prettier:write": "prettier --write \"**/*.{js,json,md,ts,yml}\"",
     "test": "hardhat test",
     "test:coverage": "hardhat test --coverage",
-    "test:web": "node --test web/test-vault.mjs"
+    "test:web": "node --test web/test-vault.mjs",
+    "test:local-wallet": "node scripts/local-wallet-e2e.mjs"
   },
   "dependencies": {
     "@fhevm/solidity": "^0.14.9",

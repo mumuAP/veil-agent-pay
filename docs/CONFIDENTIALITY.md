@@ -30,7 +30,7 @@ The [29 December 2026 testnet run](V3_RUN.md) recorded these values, copied from
 | Seal                    |  303201 |  133000 |    133000 |
 | Withdraw                |  722297 |  986064 |    607000 |
 
-The [task 1 disclosure](https://testnet.bscscan.com/tx/0xf91d0813b26fb1ce0f270ed20c4f6ba8cf6b56cb55a8c3dbbcf89e9eb778b86d) used 122,370 gas ([judge evidence](../JUDGE_EVIDENCE.md)). Public gas, timing and transaction metadata do not by themselves distinguish a positive payment from a zero payment.
+The [task 1 disclosure](https://testnet.bscscan.com/tx/0xf91d0813b26fb1ce0f270ed20c4f6ba8cf6b56cb55a8c3dbbcf89e9eb778b86d) used 122,370 gas ([judge evidence](../JUDGE_EVIDENCE.md)). Public events do not carry amounts. Gas can still differ between paid and zero payments; see [what a public observer sees](OBSERVER.md). This project does not claim that gas hides a zero payment.
 
 ## V1 and v2 access model
 

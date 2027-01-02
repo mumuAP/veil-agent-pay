@@ -33,6 +33,8 @@ tools/node_modules/
 tools/.cache/
 web/node_modules/
 web/dist/
+web/public/local-v3.json
+deployed/local-v3.json
 
 tools/.env*
 *.pem

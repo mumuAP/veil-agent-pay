@@ -32,8 +32,17 @@ try {
   await page.getByText('Reset', { exact: true }).click();
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
   assert.equal(await page.evaluate(() => typeof window.veilDemo), 'undefined');
+  await page.goto(url + '?v=3&mode=wallet');
+  await page.getByText('OPTIONAL WALLET · NO FUNDING KEYS IN THIS PAGE').waitFor();
+  await page.getByRole('button', { name: 'Connect wallet' }).waitFor();
+  await page.getByText('Connect a wallet. This page stores no funding keys.').waitFor();
+  await page.getByRole('button', { name: 'Connect wallet' }).click();
+  await page.getByText('Install a browser wallet such as MetaMask to connect.').waitFor();
+  const html = await page.content();
+  assert.equal(/0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80/i.test(html), false);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
   assert.deepEqual(faults, []);
-  console.log('PASS v2 and v3 simulated paths, zero external requests');
+  console.log('PASS v2 and v3 simulated paths, wallet page has no funding keys');
 } finally {
   await browser?.close();
   await server.close();
